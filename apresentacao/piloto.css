@@ -1,0 +1,141 @@
+#palco:has(.piloto.ativo) #topo { visibility: hidden; }
+
+.piloto { isolation: isolate; }
+#s-capa { background: #080d0b; }
+#s-mudanca {
+  color: #081e0b;
+  background: radial-gradient(ellipse at 13% 30%, #59ef15 0%, #00db00 61%, #0ab500 100%);
+}
+
+.piloto-marca {
+  position: absolute;
+  top: 65px;
+  left: 112px;
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  height: 32px;
+  font-size: 20px;
+  font-weight: 450;
+  color: #b9c2bd;
+}
+.piloto-marca img { display: block; height: 30px; }
+.piloto-marca span { border-left: 1px solid #9bada667; padding-left: 27px; }
+#s-mudanca .piloto-marca { color: #143d12; }
+#s-mudanca .piloto-marca img { filter: brightness(0); }
+#s-mudanca .piloto-marca span { border-color: #17481355; }
+
+.foto-palco { position: absolute; inset: 0; overflow: hidden; z-index: -1; }
+.foto {
+  position: absolute;
+  width: 1536px;
+  height: 1024px;
+  transform: scale(1.25);
+  transform-origin: top left;
+}
+.foto .estudio, .foto .vidro { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foto .vidro { background: #111512; }
+.foto .conteudo-tela {
+  display: block;
+  object-fit: cover;
+  transform-origin: top left;
+}
+
+/* Os quatro cantos mapeiam o print ao plano da tela fotografada.
+   O recorte tem a curva da borda interna, já nas coordenadas da fotografia. */
+.notebook { top: -76px; left: 12px; }
+.notebook .vidro {
+  clip-path: path("M 779 119 L 1418 172 Q 1431 173 1430 186 L 1356 634 Q 1353 650 1343 650 L 719 542 Q 707 540 707 529 L 767 128 Q 769 118 779 119 Z");
+}
+.notebook .conteudo-tela {
+  width: 720px;
+  height: 450px;
+  transform: matrix3d(.675668208, .046877843, 0, -.0001676764, -.123842489, .935014006, 0, .00001968261, 0, 0, 1, 0, 770, 121, 0, 1);
+  filter: brightness(1.17) contrast(.96);
+}
+#s-capa .foto-palco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #060a08d9, #060a0870 30%, transparent 58%),
+    linear-gradient(0deg, #060a08af, transparent 23%);
+}
+.celular { top: -91px; left: -30px; transform: scale(1.28); }
+.celular .estudio { filter: hue-rotate(13deg) saturate(.89); }
+.celular .vidro {
+  clip-path: path("M 1153 120 L 1329 208 Q 1360 226 1352 261 L 1156 833 Q 1143 880 1103 863 L 921 782 Q 876 763 889 715 L 1091 146 Q 1105 105 1153 120 Z");
+}
+.celular .conteudo-tela {
+  width: 360px;
+  height: 750px;
+  transform: matrix3d(.785874206, .370480526, 0, .00005281388, -.307396282, .878385763, 0, -.0000038682, 0, 0, 1, 0, 1106, 101, 0, 1);
+  filter: brightness(1.13);
+}
+
+#s-capa .bloco { left: 110px; top: 287px; width: 875px; }
+#s-capa h1 { font-size: 88px; line-height: 1.03; letter-spacing: -.063em; font-weight: 510; }
+#s-capa .sub { margin-top: 30px; color: #d4ded7; font-size: 34px; }
+#s-capa .sub strong { color: #70ee73; font-weight: 500; }
+#s-capa .assinatura {
+  left: 113px;
+  top: auto;
+  bottom: 79px;
+  flex-direction: column;
+  gap: 7px;
+  color: #bec9c2;
+}
+#s-capa .assinatura b { font-size: 24px; }
+
+#s-mudanca .numero {
+  left: 97px;
+  top: 225px;
+  font-size: 268px;
+  line-height: .86;
+  font-weight: 560;
+  letter-spacing: -.062em;
+}
+#s-mudanca .numero span { font-size: .62em; margin-left: .14em; letter-spacing: -.065em; }
+#s-mudanca .frase {
+  left: 113px;
+  top: 490px;
+  width: 682px;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -.037em;
+}
+#s-mudanca .algoritmo {
+  left: 115px;
+  top: 699px;
+  width: 636px;
+  color: #143810;
+  font-size: 28px;
+  line-height: 1.34;
+}
+#s-mudanca .fonte { left: 115px; bottom: 61px; color: #12370e; font-size: 19px; }
+#s-mudanca .hipoteses { left: auto; right: 112px; top: 220px; width: 771px; }
+#s-mudanca .pergunta {
+  width: 660px;
+  margin-bottom: 29px;
+  color: inherit;
+  font-size: 40px;
+  line-height: 1.09;
+  letter-spacing: -.035em;
+  font-weight: 520;
+}
+.hipoteses table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hipoteses thead { color: #143810; font-size: 21px; text-align: right; }
+.hipoteses thead th { font-weight: 520; padding-bottom: 13px; }
+.hipoteses tbody tr { border-top: 1px solid #17491960; }
+.hipoteses tbody th { font-weight: 440; font-size: 28px; text-align: left; padding: 16px 0; }
+.hipoteses tbody td { font-size: 31px; font-weight: 520; text-align: right; width: 124px; }
+.hipoteses tbody td:last-child { color: #234c1c; }
+#s-mudanca .veredito {
+  color: inherit;
+  margin-top: 24px;
+  max-width: 707px;
+  font-size: 28px;
+  line-height: 1.21;
+  font-weight: 520;
+}
+.somente-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulso nos Reels</title>
+<link rel="icon" href="img/stone-simbolo.svg">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="piloto.css">
+</head>
+<body>
+<div id="palco">
+  <div id="bg-base"></div>
+  <div id="bg-listras"></div>
+  <div id="bg-verde"></div>
+  <canvas id="gl"></canvas>
+
+  <header id="topo">
+    <img class="marca" src="img/stone-logo.svg" alt="Stone">
+    <span class="projeto">Impulso nos Reels · TAPI Stone × Inteli Academy</span>
+    <span id="secao"></span>
+  </header>
+
+  <!-- 1. Capa -->
+  <section class="slide piloto" id="s-capa" data-fundo="base" data-secao="">
+    <div class="foto-palco" aria-hidden="true">
+      <div class="foto notebook">
+        <img class="estudio" src="img/piloto/notebook.png" alt="">
+        <div class="vidro">
+          <img class="conteudo-tela" src="locais/telas/panorama-dark.png" alt="">
+        </div>
+      </div>
+    </div>
+    <header class="piloto-marca">
+      <img src="img/stone-logo.svg" alt="Stone">
+      <span>TAPI Stone × Inteli Academy</span>
+    </header>
+    <div class="bloco">
+      <h1>O que faz um Reel<br>de pequeno negócio<br>engajar.</h1>
+      <p class="sub">E como levar isso para a <strong>@impulsostone.</strong></p>
+    </div>
+    <div class="assinatura"><b>Vinícius Bonani</b><span>25 de novembro de 2026</span></div>
+  </section>
+
+  <!-- 2. Mudança -->
+  <section class="slide verde piloto" id="s-mudanca" data-fundo="verde" data-secao="A mudança">
+    <div class="foto-palco" aria-hidden="true">
+      <div class="foto celular">
+        <img class="estudio" src="img/piloto/celular.png" alt="">
+        <div class="vidro">
+          <img class="conteudo-tela" src="locais/reels/stone1.jpg" alt="">
+        </div>
+      </div>
+    </div>
+    <header class="piloto-marca">
+      <img src="img/stone-logo.svg" alt="Stone">
+      <span>A mudança</span>
+    </header>
+    <div class="numero">94<span>%</span></div>
+    <h3 class="frase">das visualizações dos Reels da @impulsostone vêm de quem não segue o perfil.</h3>
+    <p class="algoritmo passo">Quem escolhe quem vê é o algoritmo. Cada Reel disputa atenção com todo criador que fala com pequenos negócios.</p>
+    <div class="hipoteses passo">
+      <p class="pergunta" id="s-mudanca-pergunta">O que costuma ser apontado como o que faz um Reel engajar</p>
+      <table aria-labelledby="s-mudanca-pergunta">
+        <thead><tr><th scope="col"><span class="somente-leitor">Hipótese</span></th><th scope="col">Top</th><th scope="col">Comuns</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mostrar o rosto</th><td>81%</td><td>89%</td></tr>
+          <tr><th scope="row">Contar uma dor real</th><td>42%</td><td>47%</td></tr>
+          <tr><th scope="row">Chamada para ação</th><td>67%</td><td>62%</td></tr>
+          <tr><th scope="row">Frase motivacional</th><td>23%</td><td>22%</td></tr>
+          <tr><th scope="row">Prova social</th><td>17%</td><td>11%</td></tr>
+        </tbody>
+      </table>
+      <p class="veredito">Aparecem tanto no top quanto nos Reels comuns. Não são o que separa o top.</p>
+    </div>
+    <div class="fonte">94%: relatório de Instagram da @impulsostone. Porcentagens: Reels do top × Reels comuns.</div>
+  </section>
+
+  <!-- 3. Método -->
+  <section class="slide" id="s-metodo" data-fundo="base" data-secao="Como medimos">
+    <div class="cabeca">
+      <h2>Um ano de Reels de quem fala com pequenos negócios.</h2>
+    </div>
+    <div class="metricas">
+      <div class="m"><b><span class="conta" data-ate="7554">0</span></b><span>Reels públicos coletados</span></div>
+      <div class="m"><b><span class="conta" data-ate="574">0</span></b><span>perfis, de micro a grandes</span></div>
+      <div class="m"><b><span class="conta" data-ate="673">0</span> mi</b><span>visualizações, de nov. de 2025 a out. de 2026</span></div>
+    </div>
+    <div class="amostra passo">
+      <div class="linha-am"><b>472</b><span><em class="verdinho">top</em>: os 10% de maior engajamento</span></div>
+      <div class="linha-am"><b>472</b><span><em>controle</em>: sorteados, mesmo porte de perfil</span></div>
+      <p>Engajamento = (curtidas + comentários) ÷ seguidores, para comparar perfis pequenos e grandes de igual para igual.</p>
+    </div>
+    <div class="ficha passo">
+      <p class="lead-ficha">O Gemini assistiu a cada Reel e preencheu a mesma ficha de 24 campos.</p>
+      <div class="c"><span>Duração</span><span>62 s</span></div>
+      <div class="c"><span>Gancho</span><span>curiosidade</span></div>
+      <div class="c"><span>Formato</span><span>explicativo</span></div>
+      <div class="c"><span>Rosto em cena</span><span>sim</span></div>
+      <div class="c"><span>Tema</span><span>precificação</span></div>
+      <div class="mais">e mais 19 campos</div>
+    </div>
+    <div class="cena"><div class="aparelho fone fone-metodo" data-src="locais/reels/r0.jpg"></div></div>
+  </section>
+
+  <!-- 4. Achados -->
+  <section class="slide" id="s-achados" data-fundo="aurora-fraca" data-secao="O que separa o top">
+    <h2>Três padrões que os dados sustentam.</h2>
+    <div class="achados">
+      <div class="achado">
+        <div class="mult">2×</div>
+        <div class="desc"><h3>Mais de 90 segundos</h3><p>mais comum no top</p></div>
+        <div class="barras">
+          <div class="barra"><span>Top</span><div class="trilho"><div class="enche" style="width:79%"></div></div><b>32%</b></div>
+          <div class="barra cmp"><span>Comuns</span><div class="trilho"><div class="enche" style="width:40%"></div></div><b>16%</b></div>
+        </div>
+        <div class="selo claro">Diferença clara</div>
+      </div>
+      <div class="achado">
+        <div class="mult">1,3×</div>
+        <div class="desc"><h3>Gancho de curiosidade</h3><p>mais comum no top</p></div>
+        <div class="barras">
+          <div class="barra"><span>Top</span><div class="trilho"><div class="enche" style="width:91%"></div></div><b>36%</b></div>
+          <div class="barra cmp"><span>Comuns</span><div class="trilho"><div class="enche" style="width:70%"></div></div><b>28%</b></div>
+        </div>
+        <div class="selo">Indício</div>
+      </div>
+      <div class="achado">
+        <div class="mult menos">1,5×</div>
+        <div class="desc"><h3>De 30 a 60 segundos</h3><p>menos comum no top</p></div>
+        <div class="barras">
+          <div class="barra"><span>Top</span><div class="trilho"><div class="enche" style="width:53%"></div></div><b>21%</b></div>
+          <div class="barra cmp"><span>Comuns</span><div class="trilho"><div class="enche" style="width:78%"></div></div><b>31%</b></div>
+        </div>
+        <div class="selo claro">Diferença clara</div>
+      </div>
+    </div>
+    <p class="nota">Os três se mantêm quando a conta é refeita sem os 6 criadores com mais Reels no top.</p>
+  </section>
+
+  <!-- 5. Diagnóstico -->
+  <section class="slide verde" id="s-diagnostico" data-fundo="verde" data-secao="Diagnóstico da @impulsostone">
+    <h2>Onde a @impulsostone está mais longe do top.</h2>
+    <p class="sub-d">56 Reels publicados de abril a novembro de 2026, comparados aos 472 do top.</p>
+    <div class="lacunas">
+      <div class="lacuna">
+        <div class="vezes">6× <small>menos</small></div>
+        <h3>Reels com mais de 90 segundos</h3>
+        <div class="escala" data-stone="5" data-top="32">
+          <div class="eixo"></div><div class="ligacao"></div>
+          <div class="marca stone"><span class="r">@impulsostone 5%</span><i class="bola"></i></div>
+          <div class="marca top"><span class="r">top 32%</span><i class="bola"></i></div>
+        </div>
+      </div>
+      <div class="lacuna">
+        <div class="vezes">5× <small>menos</small></div>
+        <h3>Gancho de curiosidade</h3>
+        <div class="escala" data-stone="7" data-top="36">
+          <div class="eixo"></div><div class="ligacao"></div>
+          <div class="marca stone"><span class="r">@impulsostone 7%</span><i class="bola"></i></div>
+          <div class="marca top"><span class="r">top 36%</span><i class="bola"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="fonte">Rosto, CTA e dor real a @impulsostone já usa, e eles não separam o top. A alavanca é o formato.</div>
+  </section>
+
+  <!-- 6. Plataforma -->
+  <section class="slide" id="s-plataforma" data-fundo="listras" data-secao="A solução">
+    <div class="cabeca">
+      <h2>Um agente que responde com Reels reais.</h2>
+      <p class="sub">Toda resposta cita os Reels em que se apoia. O modelo redige; os números vêm da base.</p>
+    </div>
+    <div class="etiquetas">
+      <div class="etiqueta" data-tela="perguntar"><b>Perguntar</b><span>o que engaja, com as fontes</span></div>
+      <div class="etiqueta" data-tela="criar"><b>Criar</b><span>3 roteiros e as imagens</span></div>
+      <div class="etiqueta" data-tela="avaliar"><b>Avaliar</b><span>o vídeo ou roteiro da equipe</span></div>
+      <div class="etiqueta" data-tela="panorama"><b>Panorama</b><span>top × controle, por setor</span></div>
+      <div class="etiqueta" data-tela="diagnostico"><b>Diagnóstico</b><span>a @impulsostone frente ao top</span></div>
+    </div>
+    <div class="cena">
+      <div class="aparelho mac mac-plataforma" data-src="locais/telas/perguntar-dark.png" data-video="locais/videos/plataforma.mp4"></div>
+      <div class="cascata">
+        <img src="locais/telas/panorama-dark.png" alt=""><img src="locais/telas/diagnostico-dark.png" alt="">
+        <img src="locais/telas/perguntar-dark.png" alt=""><img src="locais/telas/criar-dark.png" alt="">
+        <img src="locais/telas/avaliar-dark.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MCP -->
+  <section class="slide" id="s-mcp" data-fundo="aurora" data-secao="Servidor MCP">
+    <div class="cabeca">
+      <h2>O mesmo agente, dentro do Claude.</h2>
+      <p class="sub">A equipe pede em português e recebe roteiros, imagens e as fontes, sem abrir outra ferramenta.</p>
+    </div>
+    <div class="ferramentas">
+      <div class="ferramenta"><code>analisar</code><span>o que engaja</span></div>
+      <div class="ferramenta"><code>recomendar</code><span>o que fazer e evitar</span></div>
+      <div class="ferramenta"><code>gerar_criativo</code><span>3 roteiros em cenas</span></div>
+      <div class="ferramenta"><code>gerar_imagens</code><span>capa e cenas 9:16</span></div>
+      <div class="ferramenta"><code>avaliar</code><span>vídeo ou roteiro</span></div>
+    </div>
+    <div class="cena"><div class="aparelho mac mac-mcp" data-src="locais/telas/mcp-previa.png" data-video="locais/videos/mcp.mp4"></div></div>
+  </section>
+
+  <!-- 8. Criativos -->
+  <section class="slide verde" id="s-criativos" data-fundo="verde" data-secao="Playbook">
+    <div class="cabeca">
+      <h2>6 criativos prontos para gravar.</h2>
+    </div>
+    <div class="cena arco">
+      <div class="aparelho fone" data-src="img/criativo1_capa.jpg"></div>
+      <div class="aparelho fone" data-src="img/criativo2_capa.jpg"></div>
+      <div class="aparelho fone" data-src="img/criativo3_capa.jpg"></div>
+      <div class="aparelho fone" data-src="img/criativo4_capa.jpg"></div>
+      <div class="aparelho fone" data-src="img/criativo5_capa.jpg"></div>
+      <div class="aparelho fone" data-src="img/criativo6_capa.jpg"></div>
+    </div>
+    <div class="destaque-criativo passo">
+      <div class="q">“Você calcula o preço da escova pelo tempo de cadeira ou pelo produto que gasta no lavatório?”</div>
+      <div class="itens">
+        <div><b>95 a 110 s, explicativo</b>: os achados que o roteiro cumpre</div>
+        <div><b>Roteiro em cenas</b>, legenda e chamada para a inscrição</div>
+        <div><b>Reels reais</b> que inspiraram, com link</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Rigor -->
+  <section class="slide" id="s-rigor" data-fundo="aurora-fraca" data-secao="Rigor">
+    <h2>Cada achado diz o quanto dá para confiar nele.</h2>
+    <div class="selos">
+      <div class="selo-c forte"><div class="qt">2</div><div class="nm">Diferença clara</div><div class="ds">intervalo de confiança longe do 1 e resiste ao teste de sensibilidade</div></div>
+      <div class="selo-c"><div class="qt">5</div><div class="nm">Indício</div><div class="ds">aparece mais no top, mas o sinal é fraco: vale testar</div></div>
+      <div class="selo-c"><div class="qt">67</div><div class="nm">Sem diferença</div><div class="ds">top e comuns não se distinguem</div></div>
+      <div class="selo-c"><div class="qt">18</div><div class="nm">Poucos dados</div><div class="ds">menos de 20 Reels no top</div></div>
+    </div>
+    <div class="garantias">
+      <div>Toda recomendação cita os Reels reais em que se apoia<span>o revisor rejeita citação que não veio da base</span></div>
+      <div>Achados refeitos sem os 6 maiores criadores<span>explicativo e data comemorativa não resistem e vêm marcados</span></div>
+      <div>Correlação, não causa<span>o próximo passo é testar nos Reels da @impulsostone</span></div>
+    </div>
+  </section>
+
+  <!-- 10. Fim -->
+  <section class="slide" id="s-fim" data-fundo="aurora" data-secao="Próximo passo">
+    <div class="bloco">
+      <h2>Testar na @impulsostone e medir pelo clique.</h2>
+      <div class="passos">
+        <div class="passo-f">Gravar 3 Reels de mais de 90 s com gancho de curiosidade<span>a partir dos criativos do playbook</span></div>
+        <div class="passo-f">Terminar todos com um próximo passo claro<span>o objetivo é a inscrição: reação não é clique</span></div>
+        <div class="passo-f">Comparar com os Reels atuais no Diagnóstico<span>e atualizar a base com os resultados</span></div>
+      </div>
+    </div>
+    <div class="obrigado">Obrigado.</div>
+  </section>
+
+</div>
+<div id="dica">← → navegar · F tela cheia</div>
+<script src="deck.bundle.js"></script>
+</body>
+</html>
