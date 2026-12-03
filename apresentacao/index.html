@@ -6,258 +6,258 @@
 <title>Impulso nos Reels</title>
 <link rel="icon" href="img/stone-simbolo.svg">
 <link rel="stylesheet" href="deck.css">
-<link rel="stylesheet" href="piloto.css">
 </head>
 <body>
 <div id="palco">
-  <div id="bg-base"></div>
-  <div id="bg-listras"></div>
-  <div id="bg-verde"></div>
-  <canvas id="gl"></canvas>
+  <canvas id="vidro"></canvas>
+  <canvas id="parede"></canvas>
+  <img id="logo" src="img/stone-logo.svg" alt="Stone">
 
-  <header id="topo">
-    <img class="marca" src="img/stone-logo.svg" alt="Stone">
-    <span class="projeto">Impulso nos Reels · TAPI Stone × Inteli Academy</span>
-    <span id="secao"></span>
-  </header>
-
-  <!-- 1. Capa -->
-  <section class="slide piloto" id="s-capa" data-fundo="base" data-secao="">
-    <div class="foto-palco" aria-hidden="true">
-      <div class="foto notebook">
-        <img class="estudio" src="img/piloto/notebook.png" alt="">
-        <div class="vidro">
-          <img class="conteudo-tela" src="locais/telas/panorama-dark.png" alt="">
-        </div>
-      </div>
+  <!-- 1. Capa: o Reel de vidro, vazio -->
+  <section class="slide" id="s-capa" data-passos="0">
+    <div class="capa-texto">
+      <h1><span class="anima">O que faz um Reel</span><span class="anima">de pequeno negócio</span><span class="anima">engajar.</span></h1>
+      <p class="sub anima">E como levar isso para a @impulsostone.</p>
     </div>
-    <header class="piloto-marca">
-      <img src="img/stone-logo.svg" alt="Stone">
-      <span>TAPI Stone × Inteli Academy</span>
-    </header>
-    <div class="bloco">
-      <h1>O que faz um Reel<br>de pequeno negócio<br>engajar.</h1>
-      <p class="sub">E como levar isso para a <strong>@impulsostone.</strong></p>
-    </div>
-    <div class="assinatura"><b>Vinícius Bonani</b><span>25 de novembro de 2026</span></div>
   </section>
 
-  <!-- 2. Mudança -->
-  <section class="slide verde piloto" id="s-mudanca" data-fundo="verde" data-secao="A mudança">
-    <div class="foto-palco" aria-hidden="true">
-      <div class="foto celular">
-        <img class="estudio" src="img/piloto/celular.png" alt="">
-        <div class="vidro">
-          <img class="conteudo-tela" src="locais/reels/stone1.jpg" alt="">
-        </div>
-      </div>
+  <!-- 2. A mudança: o vidro recua e surge o feed -->
+  <section class="slide" id="s-mudanca" data-passos="1">
+    <div class="bloco-94 anima" data-ate="0">
+      <div class="numero">94<span>%</span></div>
+      <h3 class="frase">das visualizações da @impulsostone vêm de quem não segue o perfil.</h3>
     </div>
-    <header class="piloto-marca">
-      <img src="img/stone-logo.svg" alt="Stone">
-      <span>A mudança</span>
-    </header>
-    <div class="numero">94<span>%</span></div>
-    <h3 class="frase">das visualizações dos Reels da @impulsostone vêm de quem não segue o perfil.</h3>
-    <p class="algoritmo passo">Quem escolhe quem vê é o algoritmo. Cada Reel disputa atenção com todo criador que fala com pequenos negócios.</p>
-    <div class="hipoteses passo">
-      <p class="pergunta" id="s-mudanca-pergunta">O que costuma ser apontado como o que faz um Reel engajar</p>
-      <table aria-labelledby="s-mudanca-pergunta">
-        <thead><tr><th scope="col"><span class="somente-leitor">Hipótese</span></th><th scope="col">Top</th><th scope="col">Comuns</th></tr></thead>
+    <div class="hipoteses anima" data-de="1">
+      <h2>O que se costuma achar que engaja.</h2>
+      <table>
+        <thead><tr><th></th><th>Top</th><th>Comuns</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Mostrar o rosto</th><td>81%</td><td>89%</td></tr>
-          <tr><th scope="row">Contar uma dor real</th><td>42%</td><td>47%</td></tr>
-          <tr><th scope="row">Chamada para ação</th><td>67%</td><td>62%</td></tr>
-          <tr><th scope="row">Frase motivacional</th><td>23%</td><td>22%</td></tr>
-          <tr><th scope="row">Prova social</th><td>17%</td><td>11%</td></tr>
+          <tr><th>Mostrar o rosto</th><td>81%</td><td>89%</td></tr>
+          <tr><th>Contar uma dor real</th><td>42%</td><td>47%</td></tr>
+          <tr><th>Chamada para ação</th><td>67%</td><td>62%</td></tr>
+          <tr><th>Frase motivacional</th><td>23%</td><td>22%</td></tr>
+          <tr><th>Prova social</th><td>17%</td><td>11%</td></tr>
         </tbody>
       </table>
-      <p class="veredito">Aparecem tanto no top quanto nos Reels comuns. Não são o que separa o top.</p>
+      <p class="veredito">Aparecem igual no top e nos comuns.</p>
     </div>
-    <div class="fonte">94%: relatório de Instagram da @impulsostone. Porcentagens: Reels do top × Reels comuns.</div>
   </section>
 
-  <!-- 3. Método -->
-  <section class="slide" id="s-metodo" data-fundo="base" data-secao="Como medimos">
-    <div class="cabeca">
-      <h2>Um ano de Reels de quem fala com pequenos negócios.</h2>
+  <!-- 3. Como medimos: o feed se enche de Reels reais -->
+  <section class="slide" id="s-metodo" data-passos="1">
+    <h2 class="titulo-metodo anima">Um ano de Reels para pequenos negócios.</h2>
+    <div class="metricas anima" data-ate="0">
+      <div class="m"><b data-conta="7554">7.554</b><span>Reels</span></div>
+      <div class="m"><b data-conta="574">574</b><span>perfis</span></div>
+      <div class="m"><b><i data-conta="673">673</i> mi</b><span>visualizações</span></div>
     </div>
-    <div class="metricas">
-      <div class="m"><b><span class="conta" data-ate="7554">0</span></b><span>Reels públicos coletados</span></div>
-      <div class="m"><b><span class="conta" data-ate="574">0</span></b><span>perfis, de micro a grandes</span></div>
-      <div class="m"><b><span class="conta" data-ate="673">0</span> mi</b><span>visualizações, de nov. de 2025 a out. de 2026</span></div>
+    <div class="amostra anima" data-de="1">
+      <div class="linha-am"><b class="verde">472</b><span><em class="verde">top</em>: 10% de maior engajamento</span></div>
+      <div class="linha-am"><b>472</b><span><em>comuns</em>: sorteados</span></div>
+      <p>engajamento = (curtidas + comentários) ÷ seguidores</p>
     </div>
-    <div class="amostra passo">
-      <div class="linha-am"><b>472</b><span><em class="verdinho">top</em>: os 10% de maior engajamento</span></div>
-      <div class="linha-am"><b>472</b><span><em>controle</em>: sorteados, mesmo porte de perfil</span></div>
-      <p>Engajamento = (curtidas + comentários) ÷ seguidores, para comparar perfis pequenos e grandes de igual para igual.</p>
-    </div>
-    <div class="ficha passo">
-      <p class="lead-ficha">O Gemini assistiu a cada Reel e preencheu a mesma ficha de 24 campos.</p>
-      <div class="c"><span>Duração</span><span>62 s</span></div>
-      <div class="c"><span>Gancho</span><span>curiosidade</span></div>
-      <div class="c"><span>Formato</span><span>explicativo</span></div>
-      <div class="c"><span>Rosto em cena</span><span>sim</span></div>
-      <div class="c"><span>Tema</span><span>precificação</span></div>
-      <div class="mais">e mais 19 campos</div>
-    </div>
-    <div class="cena"><div class="aparelho fone fone-metodo" data-src="locais/reels/r0.jpg"></div></div>
   </section>
 
-  <!-- 4. Achados -->
-  <section class="slide" id="s-achados" data-fundo="aurora-fraca" data-secao="O que separa o top">
-    <h2>Três padrões que os dados sustentam.</h2>
+  <!-- 4. Como cada Reel foi lido, em 2 cliques: coleta e seleção (o cartão do Reel sai da parede e vira o 3º quadro);
+       áudio e fala (a agulha cruza quadros, onda e fala). A leitura no Gemini tem slide próprio, o seguinte. -->
+  <section class="slide" id="s-leitura" data-passos="1">
+    <h2 class="anima">Como cada Reel foi lido.</h2>
+    <div class="faixa-l anima" data-manual>
+      <figure><img src="locais/exemplo/q_gancho_0s.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">0:00</figcaption></figure>
+      <figure><img src="locais/exemplo/q_gancho_1s.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">0:01</figcaption></figure>
+      <figure><img src="locais/exemplo/q_gancho_2s.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">0:02</figcaption></figure>
+      <figure><img src="locais/exemplo/q_gancho_3s.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">0:03</figcaption></figure>
+      <figure><img src="locais/exemplo/q_meio_40.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">0:45</figcaption></figure>
+      <figure><img src="locais/exemplo/q_meio_60.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">1:07</figcaption></figure>
+      <figure><img src="locais/exemplo/q_final_2s.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">1:50</figcaption></figure>
+      <figure><img src="locais/exemplo/q_final_0s.jpg" alt=""><figcaption class="anima" data-de="1" data-ate="1">1:51</figcaption></figure>
+    </div>
+    <div class="onda-l anima" data-de="1" data-ate="1"><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:12%"></i><i class="g" style="--h:20%"></i><i class="g" style="--h:30%"></i><i class="g" style="--h:48%"></i><i class="g" style="--h:78%"></i><i class="g" style="--h:82%"></i><i class="g" style="--h:52%"></i><i class="g" style="--h:19%"></i><i class="g" style="--h:29%"></i><i class="g" style="--h:64%"></i><i class="g" style="--h:72%"></i><i class="g" style="--h:55%"></i><i class="g" style="--h:53%"></i><i class="g" style="--h:62%"></i><i class="g" style="--h:49%"></i><i class="g" style="--h:47%"></i><i class="g" style="--h:66%"></i><i class="g" style="--h:66%"></i><i class="g" style="--h:62%"></i><i class="g" style="--h:69%"></i><i class="g" style="--h:58%"></i><i class="g" style="--h:34%"></i><i class="g" style="--h:46%"></i><i class="g" style="--h:72%"></i><i class="g" style="--h:73%"></i><i class="g" style="--h:60%"></i><i class="g" style="--h:74%"></i><i class="g" style="--h:86%"></i><i class="g" style="--h:81%"></i><i class="g" style="--h:70%"></i><i class="g" style="--h:52%"></i><i class="g" style="--h:47%"></i><i class="g" style="--h:71%"></i><i class="g" style="--h:77%"></i><i class="g" style="--h:66%"></i><i class="g" style="--h:54%"></i><i class="g" style="--h:40%"></i><i class="g" style="--h:58%"></i><i class="g" style="--h:75%"></i><i class="g" style="--h:68%"></i><i class="g" style="--h:53%"></i><i class="g" style="--h:38%"></i><i class="g" style="--h:30%"></i><i class="g" style="--h:26%"></i><i class="g" style="--h:44%"></i><i class="g" style="--h:58%"></i><i class="g" style="--h:53%"></i><i class="g" style="--h:34%"></i><i class="g" style="--h:55%"></i><i class="g" style="--h:64%"></i><i class="g" style="--h:59%"></i><i class="g" style="--h:88%"></i><i class="g" style="--h:93%"></i><i class="g" style="--h:63%"></i><i class="g" style="--h:32%"></i><i class="g" style="--h:30%"></i><i class="g" style="--h:30%"></i><i class="g" style="--h:31%"></i><i class="g" style="--h:26%"></i><i class="g" style="--h:17%"></i><i class="g" style="--h:14%"></i><i class="g" style="--h:15%"></i><i class="g" style="--h:38%"></i><i style="--h:19%"></i><i style="--h:24%"></i><i style="--h:28%"></i><i style="--h:43%"></i><i style="--h:44%"></i><i style="--h:55%"></i><i style="--h:62%"></i><i style="--h:53%"></i><i style="--h:31%"></i><i style="--h:43%"></i><i style="--h:43%"></i><i style="--h:65%"></i><i style="--h:48%"></i><i style="--h:75%"></i><i style="--h:47%"></i><i style="--h:92%"></i><i style="--h:33%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:59%"></i><i style="--h:61%"></i><i style="--h:64%"></i><i style="--h:38%"></i><i style="--h:42%"></i><i style="--h:86%"></i><i style="--h:56%"></i><i style="--h:80%"></i><i style="--h:89%"></i><i style="--h:69%"></i><i style="--h:59%"></i><i style="--h:25%"></i><i style="--h:21%"></i><i style="--h:61%"></i><i style="--h:100%"></i><i style="--h:27%"></i><i style="--h:25%"></i><i style="--h:49%"></i><i style="--h:19%"></i><i style="--h:44%"></i><i style="--h:57%"></i><i style="--h:69%"></i><i style="--h:35%"></i><i style="--h:69%"></i><i style="--h:61%"></i><i style="--h:37%"></i><i style="--h:45%"></i><i style="--h:51%"></i><i style="--h:50%"></i><i style="--h:64%"></i><i style="--h:87%"></i><i style="--h:53%"></i><i style="--h:22%"></i><i style="--h:51%"></i><i style="--h:64%"></i><i style="--h:77%"></i><i style="--h:38%"></i><i style="--h:59%"></i><i style="--h:50%"></i><i style="--h:62%"></i><i style="--h:64%"></i><i style="--h:37%"></i><i style="--h:75%"></i><i style="--h:75%"></i><i style="--h:74%"></i><i style="--h:49%"></i><i style="--h:47%"></i><i style="--h:61%"></i><i style="--h:59%"></i><i style="--h:58%"></i><i style="--h:21%"></i><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:59%"></i><i style="--h:40%"></i><i style="--h:56%"></i><i style="--h:54%"></i><i style="--h:37%"></i><i style="--h:56%"></i><i style="--h:47%"></i><i style="--h:39%"></i><i style="--h:49%"></i><i style="--h:49%"></i><i style="--h:49%"></i><i style="--h:49%"></i><i style="--h:49%"></i><i style="--h:49%"></i><i style="--h:49%"></i><i style="--h:49%"></i><i style="--h:49%"></i></div>
+    <div class="cabeca-l anima" data-de="1" data-ate="1"><b>0:00</b></div>
+    <p class="fala-l anima" data-de="1" data-ate="1"><span>Você</span> <span>abre</span> <span>o</span> <span>cardápio</span> <span>e</span> <span>vê</span> <span>um</span> <span>vinho</span> <span>de</span> <span>900</span> <span>reais.</span> <span>O</span> <span>que</span> <span>você</span> <span>faria?</span></p>
+    <div class="base-l rotulo-l anima" data-de="1" data-ate="1"><span>transcrição com Whisper</span></div>
+
+    <div class="base-l anima" data-de="0" data-ate="0">
+      <div><b>7.561</b><span>Reels coletados</span></div>
+      <div><b>944</b><span>lidos pelo Gemini</span></div>
+      <div class="v"><b>436%</b><span>engajamento deste Reel</span></div>
+    </div>
+
+
+  </section>
+
+  <!-- 5. O que o Gemini recebe e devolve, em 3 cliques, com o pedido e a resposta reais do Reel de exemplo:
+       entra (8 quadros, fala, legenda) · o que se pergunta (trechos da rubrica, agente/rubrica.py) · a resposta em JSON
+       (data/processed/anotacoes.jsonl) · de volta aos quadros (marcas e ficha por trecho). -->
+  <section class="slide" id="s-gemini" data-passos="2">
+    <h2 class="anima" data-ate="1">O que o Gemini recebe e devolve.</h2>
+    <h2 class="anima titulo-2" data-de="2">O que ele leu em cada trecho.</h2>
+    <div class="gm-quadros">
+      <figure><img src="locais/exemplo/q_gancho_0s.jpg" alt=""></figure>
+      <figure><img src="locais/exemplo/q_gancho_1s.jpg" alt=""></figure>
+      <figure><img src="locais/exemplo/q_gancho_2s.jpg" alt=""></figure>
+      <figure><img src="locais/exemplo/q_gancho_3s.jpg" alt=""></figure>
+      <figure><img src="locais/exemplo/q_meio_40.jpg" alt=""></figure>
+      <figure><img src="locais/exemplo/q_meio_60.jpg" alt=""></figure>
+      <figure><img src="locais/exemplo/q_final_2s.jpg" alt=""></figure>
+      <figure><img src="locais/exemplo/q_final_0s.jpg" alt=""></figure>
+    </div>
+
+    <div class="gm-col esq anima" data-ate="1">
+      <p class="rot">Entra</p>
+      <div class="gm-txt" style="top:420px"><span>fala</span>“Você abre o cardápio…”</div>
+      <div class="gm-txt" style="top:560px"><span>legenda</span>“Dois números de um documento…”</div>
+    </div>
+    <svg class="gm-fios anima" data-ate="1" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path d="M 540 435 C 620 435, 620 465, 700 465"/>
+      <path d="M 600 700 C 655 700, 650 482, 700 482"/>
+      <path d="M 600 840 C 665 840, 650 498, 700 498"/>
+      <path d="M 1180 482 L 1280 482"/>
+    </svg>
+    <div class="gm-no anima" data-ate="1"><svg class="gm-logo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gmg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1C7DFF"/><stop offset=".55" stop-color="#8C6FE0"/><stop offset="1" stop-color="#E86E8B"/></linearGradient></defs><path fill="url(#gmg)" d="M12 0C12.6 6.3 17.7 11.4 24 12C17.7 12.6 12.6 17.7 12 24C11.4 17.7 6.3 12.6 0 12C6.3 11.4 11.4 6.3 12 0Z"/></svg><div><b>Gemini 3.5 Flash-Lite</b><span>ficha fixa de 24 campos</span></div></div>
+
+
+    <div class="gm-col dir anima" data-de="1" data-ate="1">
+      <p class="rot">Sai</p>
+      <div class="gm-json">
+        <div class="j">{</div>
+        <div class="j"><span>"tipo_hook":</span> <b>"curiosidade"</b>,</div>
+        <div class="j"><span>"formato_video":</span> <b>"explicativo"</b>,</div>
+        <div class="j"><span>"tema_principal":</span> <b>"vendas"</b>,</div>
+        <div class="j"><span>"tem_rosto":</span> <b>false</b>,</div>
+        <div class="j"><span>"tipo_cta":</span> <b>"seguir"</b>,</div>
+        <div class="j c">+ 19 campos</div>
+        <div class="j">}</div>
+      </div>
+    </div>
+
+    <div class="grupos-l">
+      <div class="grupo" style="left:120px;width:829px"><div class="chave"><span>gancho · 0 a 3 s</span></div>
+        <div class="linha"><div class="chip-l"><span>Tipo de gancho</span><b>curiosidade</b></div><div class="chip-l"><span>Texto na tela</span><b>sim</b></div><div class="chip-l"><span>Força do gancho</span><b>9/10</b></div></div></div>
+      <div class="grupo" style="left:971px;width:404px"><div class="chave"><span>meio</span></div>
+        <div class="linha"><div class="chip-l"><span>Formato</span><b>explicativo</b></div><div class="chip-l"><span>Tema</span><b>vendas</b></div></div></div>
+      <div class="grupo" style="left:1397px;width:403px"><div class="chave"><span>final</span></div>
+        <div class="linha"><div class="chip-l"><span>Chamada para ação</span><b>seguir</b></div></div></div>
+      <div class="grupo inteiro" style="left:120px;width:1680px"><div class="chave"><span>vídeo inteiro</span></div>
+        <div class="linha"><div class="chip-l"><span>Rosto em cena</span><b>não</b></div><div class="chip-l arquivo"><span>Duração</span><b>112 s</b></div><div class="chip-l arquivo"><span>Cortes de cena</span><b>0</b></div><div class="chip-l mais"><b>+ 17 campos</b></div></div></div>
+    </div>
+  </section>
+
+  <!-- 6. Três achados -->
+  <section class="slide" id="s-achados" data-passos="0">
+    <h2 class="anima">Três padrões que os dados sustentam.</h2>
+    <div class="grupo-a anima" style="left:120px;width:1096px">Aparecem <b>mais</b> no top</div>
+    <div class="grupo-a menos anima" style="left:1296px;width:504px">Aparece <b>menos</b> no top</div>
     <div class="achados">
-      <div class="achado">
+      <div class="achado anima">
         <div class="mult">2×</div>
-        <div class="desc"><h3>Mais de 90 segundos</h3><p>mais comum no top</p></div>
-        <div class="barras">
-          <div class="barra"><span>Top</span><div class="trilho"><div class="enche" style="width:79%"></div></div><b>32%</b></div>
-          <div class="barra cmp"><span>Comuns</span><div class="trilho"><div class="enche" style="width:40%"></div></div><b>16%</b></div>
-        </div>
+        <h3>Mais de 90 segundos</h3>
+        <div class="barra"><span>Top</span><i><u style="--w:79%"></u></i><b>32%</b></div>
+        <div class="barra cmp"><span>Comuns</span><i><u style="--w:40%"></u></i><b>16%</b></div>
         <div class="selo claro">Diferença clara</div>
       </div>
-      <div class="achado">
+      <div class="achado anima">
         <div class="mult">1,3×</div>
-        <div class="desc"><h3>Gancho de curiosidade</h3><p>mais comum no top</p></div>
-        <div class="barras">
-          <div class="barra"><span>Top</span><div class="trilho"><div class="enche" style="width:91%"></div></div><b>36%</b></div>
-          <div class="barra cmp"><span>Comuns</span><div class="trilho"><div class="enche" style="width:70%"></div></div><b>28%</b></div>
-        </div>
+        <h3>Gancho de curiosidade</h3>
+        <div class="barra"><span>Top</span><i><u style="--w:91%"></u></i><b>36%</b></div>
+        <div class="barra cmp"><span>Comuns</span><i><u style="--w:70%"></u></i><b>28%</b></div>
         <div class="selo">Indício</div>
       </div>
-      <div class="achado">
+      <div class="achado menos anima">
         <div class="mult menos">1,5×</div>
-        <div class="desc"><h3>De 30 a 60 segundos</h3><p>menos comum no top</p></div>
-        <div class="barras">
-          <div class="barra"><span>Top</span><div class="trilho"><div class="enche" style="width:53%"></div></div><b>21%</b></div>
-          <div class="barra cmp"><span>Comuns</span><div class="trilho"><div class="enche" style="width:78%"></div></div><b>31%</b></div>
-        </div>
+        <h3>De 30 a 60 segundos</h3>
+        <div class="barra"><span>Top</span><i><u style="--w:53%"></u></i><b>21%</b></div>
+        <div class="barra cmp"><span>Comuns</span><i><u style="--w:78%"></u></i><b>31%</b></div>
         <div class="selo claro">Diferença clara</div>
       </div>
     </div>
-    <p class="nota">Os três se mantêm quando a conta é refeita sem os 6 criadores com mais Reels no top.</p>
+    <p class="nota anima">Valem mesmo sem os 6 maiores criadores.</p>
   </section>
 
   <!-- 5. Diagnóstico -->
-  <section class="slide verde" id="s-diagnostico" data-fundo="verde" data-secao="Diagnóstico da @impulsostone">
-    <h2>Onde a @impulsostone está mais longe do top.</h2>
-    <p class="sub-d">56 Reels publicados de abril a novembro de 2026, comparados aos 472 do top.</p>
+  <section class="slide" id="s-diagnostico" data-passos="0">
+    <h2 class="anima">Onde a @impulsostone está mais longe do top.</h2>
+    <p class="sub anima">56 Reels da @impulsostone × 472 do top</p>
     <div class="lacunas">
-      <div class="lacuna">
-        <div class="vezes">6× <small>menos</small></div>
-        <h3>Reels com mais de 90 segundos</h3>
-        <div class="escala" data-stone="5" data-top="32">
-          <div class="eixo"></div><div class="ligacao"></div>
-          <div class="marca stone"><span class="r">@impulsostone 5%</span><i class="bola"></i></div>
-          <div class="marca top"><span class="r">top 32%</span><i class="bola"></i></div>
+      <div class="lacuna anima">
+        <div class="vezes">6×<small>menos que o top</small></div>
+        <div class="lado">
+          <h3>Reels com mais de 90 segundos</h3>
+          <div class="cmp-linha"><span>@impulsostone</span><i><u style="--w:13.5%"></u></i><b>5%</b></div>
+          <div class="cmp-linha top"><span>Top</span><i><u style="--w:86.5%"></u></i><b>32%</b></div>
         </div>
       </div>
-      <div class="lacuna">
-        <div class="vezes">5× <small>menos</small></div>
-        <h3>Gancho de curiosidade</h3>
-        <div class="escala" data-stone="7" data-top="36">
-          <div class="eixo"></div><div class="ligacao"></div>
-          <div class="marca stone"><span class="r">@impulsostone 7%</span><i class="bola"></i></div>
-          <div class="marca top"><span class="r">top 36%</span><i class="bola"></i></div>
+      <div class="lacuna anima">
+        <div class="vezes">5×<small>menos que o top</small></div>
+        <div class="lado">
+          <h3>Gancho de curiosidade</h3>
+          <div class="cmp-linha"><span>@impulsostone</span><i><u style="--w:19%"></u></i><b>7%</b></div>
+          <div class="cmp-linha top"><span>Top</span><i><u style="--w:97%"></u></i><b>36%</b></div>
         </div>
       </div>
     </div>
-    <div class="fonte">Rosto, CTA e dor real a @impulsostone já usa, e eles não separam o top. A alavanca é o formato.</div>
+    <p class="fecho anima">A alavanca é o formato, não o rosto ou o CTA.</p>
   </section>
 
-  <!-- 6. Plataforma -->
-  <section class="slide" id="s-plataforma" data-fundo="listras" data-secao="A solução">
-    <div class="cabeca">
+  <!-- 6. Plataforma: prints planos -->
+  <section class="slide" id="s-plataforma" data-passos="5">
+    <div class="texto anima">
       <h2>Um agente que responde com Reels reais.</h2>
-      <p class="sub">Toda resposta cita os Reels em que se apoia. O modelo redige; os números vêm da base.</p>
+      <p class="sub">Toda resposta cita os Reels da base.</p>
+      <ol class="abas">
+        <li>Perguntar</li>
+        <li>Criar</li>
+        <li>Avaliar</li>
+        <li>Panorama</li>
+        <li>Diagnóstico</li>
+      </ol>
     </div>
-    <div class="etiquetas">
-      <div class="etiqueta" data-tela="perguntar"><b>Perguntar</b><span>o que engaja, com as fontes</span></div>
-      <div class="etiqueta" data-tela="criar"><b>Criar</b><span>3 roteiros e as imagens</span></div>
-      <div class="etiqueta" data-tela="avaliar"><b>Avaliar</b><span>o vídeo ou roteiro da equipe</span></div>
-      <div class="etiqueta" data-tela="panorama"><b>Panorama</b><span>top × controle, por setor</span></div>
-      <div class="etiqueta" data-tela="diagnostico"><b>Diagnóstico</b><span>a @impulsostone frente ao top</span></div>
-    </div>
-    <div class="cena">
-      <div class="aparelho mac mac-plataforma" data-src="locais/telas/perguntar-dark.png" data-video="locais/videos/plataforma.mp4"></div>
-      <div class="cascata">
-        <img src="locais/telas/panorama-dark.png" alt=""><img src="locais/telas/diagnostico-dark.png" alt="">
-        <img src="locais/telas/perguntar-dark.png" alt=""><img src="locais/telas/criar-dark.png" alt="">
-        <img src="locais/telas/avaliar-dark.png" alt="">
-      </div>
+    <div class="mesa">
+      <img class="tela" src="locais/telas/perguntar-dark.png" alt="Tela Perguntar">
+      <img class="tela" src="locais/telas/criar-dark.png" alt="Tela Criar">
+      <img class="tela" src="locais/telas/avaliar-dark.png" alt="Tela Avaliar">
+      <img class="tela" src="locais/telas/panorama-dark.png" alt="Tela Panorama">
+      <img class="tela" src="locais/telas/diagnostico-dark.png" alt="Tela Diagnóstico">
     </div>
   </section>
 
   <!-- 7. MCP -->
-  <section class="slide" id="s-mcp" data-fundo="aurora" data-secao="Servidor MCP">
-    <div class="cabeca">
+  <section class="slide" id="s-mcp" data-passos="0">
+    <div class="texto anima">
       <h2>O mesmo agente, dentro do Claude.</h2>
-      <p class="sub">A equipe pede em português e recebe roteiros, imagens e as fontes, sem abrir outra ferramenta.</p>
+      <p class="sub">Pede em português, recebe roteiros, imagens e fontes.</p>
+      <ul class="ferramentas">
+        <li><code>analisar</code><span>o que engaja</span></li>
+        <li><code>recomendar</code><span>o que fazer e evitar</span></li>
+        <li><code>gerar_criativo</code><span>3 roteiros em cenas</span></li>
+        <li><code>gerar_imagens</code><span>capa e cenas 9:16</span></li>
+        <li><code>avaliar</code><span>vídeo ou roteiro</span></li>
+      </ul>
     </div>
-    <div class="ferramentas">
-      <div class="ferramenta"><code>analisar</code><span>o que engaja</span></div>
-      <div class="ferramenta"><code>recomendar</code><span>o que fazer e evitar</span></div>
-      <div class="ferramenta"><code>gerar_criativo</code><span>3 roteiros em cenas</span></div>
-      <div class="ferramenta"><code>gerar_imagens</code><span>capa e cenas 9:16</span></div>
-      <div class="ferramenta"><code>avaliar</code><span>vídeo ou roteiro</span></div>
-    </div>
-    <div class="cena"><div class="aparelho mac mac-mcp" data-src="locais/telas/mcp-previa.png" data-video="locais/videos/mcp.mp4"></div></div>
+    <img class="print-mcp anima" src="locais/telas/mcp-real.png" alt="Claude Code chamando o servidor MCP impulso-stone">
   </section>
 
-  <!-- 8. Criativos -->
-  <section class="slide verde" id="s-criativos" data-fundo="verde" data-secao="Playbook">
-    <div class="cabeca">
-      <h2>6 criativos prontos para gravar.</h2>
-    </div>
-    <div class="cena arco">
-      <div class="aparelho fone" data-src="img/criativo1_capa.jpg"></div>
-      <div class="aparelho fone" data-src="img/criativo2_capa.jpg"></div>
-      <div class="aparelho fone" data-src="img/criativo3_capa.jpg"></div>
-      <div class="aparelho fone" data-src="img/criativo4_capa.jpg"></div>
-      <div class="aparelho fone" data-src="img/criativo5_capa.jpg"></div>
-      <div class="aparelho fone" data-src="img/criativo6_capa.jpg"></div>
-    </div>
-    <div class="destaque-criativo passo">
-      <div class="q">“Você calcula o preço da escova pelo tempo de cadeira ou pelo produto que gasta no lavatório?”</div>
-      <div class="itens">
-        <div><b>95 a 110 s, explicativo</b>: os achados que o roteiro cumpre</div>
-        <div><b>Roteiro em cenas</b>, legenda e chamada para a inscrição</div>
-        <div><b>Reels reais</b> que inspiraram, com link</div>
-      </div>
+  <!-- 11. Desafios e aprendizados: três linhas (coletar, transcrever, tornar útil); o celular de vidro da capa volta
+       à direita e, no slide seguinte, se divide nos dois QR codes -->
+  <section class="slide" id="s-desafios" data-passos="0">
+    <h2 class="anima">Desafios e aprendizados.</h2>
+    <div class="desafios">
+      <div class="anima"><b>Coletar os Reels</b><span>O Instagram não entrega esses dados: coleta pela Apify, com curtidas ocultas e repetidos para limpar.</span><em>Registrar cada coleta e conferir a base antes de analisar.</em></div>
+      <div class="anima"><b>Transcrever no computador</b><span>984 áudios com Whisper local, sem custo e sem enviar o áudio para fora.</span><em>Dividir em partes, rodar em paralelo e retomar de onde parou.</em></div>
+      <div class="anima"><b>Tornar a base útil para a Stone</b><span>Uma base de dados sozinha não muda o que a equipe publica.</span><em>Virar agente, plataforma e MCP que respondem citando Reels reais.</em></div>
     </div>
   </section>
 
-  <!-- 9. Rigor -->
-  <section class="slide" id="s-rigor" data-fundo="aurora-fraca" data-secao="Rigor">
-    <h2>Cada achado diz o quanto dá para confiar nele.</h2>
-    <div class="selos">
-      <div class="selo-c forte"><div class="qt">2</div><div class="nm">Diferença clara</div><div class="ds">intervalo de confiança longe do 1 e resiste ao teste de sensibilidade</div></div>
-      <div class="selo-c"><div class="qt">5</div><div class="nm">Indício</div><div class="ds">aparece mais no top, mas o sinal é fraco: vale testar</div></div>
-      <div class="selo-c"><div class="qt">67</div><div class="nm">Sem diferença</div><div class="ds">top e comuns não se distinguem</div></div>
-      <div class="selo-c"><div class="qt">18</div><div class="nm">Poucos dados</div><div class="ds">menos de 20 Reels no top</div></div>
-    </div>
-    <div class="garantias">
-      <div>Toda recomendação cita os Reels reais em que se apoia<span>o revisor rejeita citação que não veio da base</span></div>
-      <div>Achados refeitos sem os 6 maiores criadores<span>explicativo e data comemorativa não resistem e vêm marcados</span></div>
-      <div>Correlação, não causa<span>o próximo passo é testar nos Reels da @impulsostone</span></div>
-    </div>
+  <!-- 12. Obrigado: o celular de vidro vira dois quadrados com os QR codes -->
+  <section class="slide" id="s-obrigado" data-passos="0">
+    <div class="obrigado anima">Obrigado.</div>
+    <p class="assina anima">Vinícius Bonani</p>
+    <img class="qr-img anima" data-atraso="1.5" style="left:990px" src="img/qr-linkedin.svg" alt="QR code do LinkedIn">
+    <img class="qr-img anima" data-atraso="1.6" style="left:1460px" src="img/qr-github.svg" alt="QR code do repositório no GitHub">
+    <div class="qr-rotulo anima" data-atraso="1.6" style="left:940px">LinkedIn</div>
+    <div class="qr-rotulo anima" data-atraso="1.6" style="left:1410px">Projeto no GitHub</div>
   </section>
-
-  <!-- 10. Fim -->
-  <section class="slide" id="s-fim" data-fundo="aurora" data-secao="Próximo passo">
-    <div class="bloco">
-      <h2>Testar na @impulsostone e medir pelo clique.</h2>
-      <div class="passos">
-        <div class="passo-f">Gravar 3 Reels de mais de 90 s com gancho de curiosidade<span>a partir dos criativos do playbook</span></div>
-        <div class="passo-f">Terminar todos com um próximo passo claro<span>o objetivo é a inscrição: reação não é clique</span></div>
-        <div class="passo-f">Comparar com os Reels atuais no Diagnóstico<span>e atualizar a base com os resultados</span></div>
-      </div>
-    </div>
-    <div class="obrigado">Obrigado.</div>
-  </section>
-
 </div>
-<div id="dica">← → navegar · F tela cheia</div>
 <script src="deck.bundle.js"></script>
 </body>
 </html>

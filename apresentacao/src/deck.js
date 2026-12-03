@@ -1,377 +1,213 @@
 import { gsap } from 'gsap';
-import { SplitText } from 'gsap/SplitText';
-import { CustomEase } from 'gsap/CustomEase';
-import { criarEstudio } from './estudio.js';
+import { criarVidro } from './vidro.js';
+import { criarParede } from './parede.js';
 
-gsap.registerPlugin(SplitText, CustomEase);
-gsap.ticker.lagSmoothing(0); // quadros lentos não atrasam a animação: ela pula para o tempo certo
-CustomEase.create('saida', '0.16, 1, 0.3, 1');
-CustomEase.create('meio', '0.65, 0, 0.35, 1');
+// Deck "Impulso nos Reels". O fio visual é o Reel de vidro (src/vidro.js): vazio na capa, recua e vira o feed
+// (parede apagada), o feed se enche de Reels reais (src/parede.js), e no fim o vidro volta com um criativo dentro.
+// Teclas: → / espaço avançam, ← volta, F tela cheia. ?q=0.6 baixa a resolução do vidro se a máquina engasgar.
+// ?gravar começa no preto (ferramentas/gravar.mjs chama window.__teste.avancar).
 
+gsap.ticker.lagSmoothing(0);
+const q = new URLSearchParams(location.search);
 const palco = document.getElementById('palco');
-const slides = [...document.querySelectorAll('.slide')];
-const gravando = new URLSearchParams(location.search).has('gravar');
-
-// Mockups: moldura em PNG (Shots, com o buraco da tela) por cima do conteúdo da tela (imagem ou vídeo).
-// Dois invólucros: .voo recebe a entrada e a saída, .boia recebe a flutuação contínua.
-document.querySelectorAll('.aparelho').forEach(a => {
-  const moldura = a.classList.contains('mac') ? 'macbook' : 'iphone-frente';
-  const video = a.dataset.video ? `<video muted playsinline loop preload="auto" src="${a.dataset.video}"></video>` : '';
-  a.innerHTML = `<div class="tela"><img src="${a.dataset.src}" alt="">${video}</div><img class="moldura" src="locais/mockups/${moldura}-recorte.png" alt="">`;
-  const voo = document.createElement('div'); voo.className = 'voo';
-  const boia = document.createElement('div'); boia.className = 'boia';
-  a.replaceWith(voo); voo.appendChild(boia); boia.appendChild(a);
-});
-const originais = slides.map(s => s.innerHTML);
-const secao = document.getElementById('secao');
-const fundos = { listras: document.getElementById('bg-listras'), verde: document.getElementById('bg-verde') };
-
-/* ---------- Palco escalado e estúdio 3D ---------- */
-let estudio;
-
-function iniciarEstudio() {
-  if (estudio !== undefined) return;
-  try {
-    estudio = criarEstudio(document.getElementById('gl'));
-    ajustar();
-  } catch (erro) {
-    estudio = null;
-    console.warn('Sem WebGL: o deck segue sem os objetos 3D', erro);
-  }
-}
-
 function ajustar() {
-  const escala = Math.min(innerWidth / 1920, innerHeight / 1080);
-  palco.style.transform = `translate(-50%, -50%) scale(${escala})`;
-  estudio?.redimensionar(escala);
+  const e = Math.min(innerWidth / 1920, innerHeight / 1080);
+  palco.style.transform = `translate(-50%, -50%) scale(${e})`;
 }
-addEventListener('resize', ajustar);
-ajustar();
+addEventListener('resize', ajustar); ajustar();
 
-/* ---------- Utilitários ---------- */
-const fmt = new Intl.NumberFormat('pt-BR', { useGrouping: 'always' });
+const vidro = criarVidro(document.getElementById('vidro'), { escala: +(q.get('q') || 0.8), fixa: q.has('q') });
+const parede = criarParede(document.getElementById('parede'));
 
-function palavras(el, opcoes = {}) {
-  if (!el) return gsap.timeline();
-  const s = new SplitText(el, { type: 'lines,words', mask: 'lines' });
-  return gsap.from(s.words, { yPercent: 115, duration: 1.1, ease: 'saida', stagger: opcoes.stagger ?? 0.03, ...opcoes });
+/* ---------- plataforma: telas planas, visão geral em perspectiva → uma tela em foco ---------- */
+const plat = document.getElementById('s-plataforma');
+const abas = [...plat.querySelectorAll('.abas li')];
+const telas = [...plat.querySelectorAll('.tela')];
+const GERAL = { x: 1500, y: 545, rx: 52, rz: -28 };
+const GRADE = [[-390, -265], [390, -265], [-780, 265], [0, 265], [780, 265]];
+const FOCO = { x: 1170, y: 560, s: 0.79 };   // tela inteira à direita do texto (538 a 1802 px), sem cortar
+const PEQ = 740 / 1600;
+const geral = i => ({ x: GERAL.x, y: GERAL.y, z: 0, rx: GERAL.rx, rz: GERAL.rz, s: PEQ, gx: GRADE[i][0] / PEQ, gy: GRADE[i][1] / PEQ, o: 1 });
+const st = telas.map((_, i) => ({ ...geral(i), z: -700, o: 0 }));
+function pintar(i) {
+  const s = st[i];
+  telas[i].style.transform = `translate3d(${s.x}px, ${s.y}px, ${s.z}px) rotateX(${s.rx}deg) rotateZ(${s.rz}deg) scale(${s.s}) translate(${s.gx}px, ${s.gy}px)`;
+  telas[i].style.opacity = s.o;
 }
-const surgir = (alvos, o = {}) => gsap.from(alvos, { autoAlpha: 0, y: 30, duration: 0.9, ease: 'saida', stagger: 0.08, ...o });
-function contar(el, o = {}) {
-  const ate = Number(el.dataset.ate), v = { n: 0 };
-  return gsap.to(v, { n: ate, duration: o.duration ?? 1.8, ease: 'power3.out', onUpdate: () => { el.textContent = fmt.format(Math.round(v.n)); } });
+telas.forEach((_, i) => pintar(i));
+function irTelas(foco, entrada) {
+  telas.forEach((el, i) => {
+    let alvo;
+    if (foco < 0) alvo = geral(i);
+    else if (i === foco) alvo = { x: FOCO.x, y: FOCO.y, z: 0, rx: 0, rz: 0, s: FOCO.s, gx: 0, gy: 0, o: 1 };
+    else alvo = { ...geral(i), z: -260, o: 0 };
+    if (entrada) Object.assign(st[i], geral(i), { z: -700, o: 0 });
+    el.style.zIndex = i === foco ? 2 : 1;
+    gsap.to(st[i], { ...alvo, duration: entrada ? 1.6 : 1.15, delay: entrada ? 0.3 + i * 0.09 : (i === foco ? 0.05 : 0),
+      ease: entrada ? 'power3.out' : 'power3.inOut', overwrite: true, onUpdate: () => pintar(i) });
+  });
+  abas.forEach((li, i) => li.classList.toggle('on', foco < 0 || i === foco));
 }
-const voo = (el, sel) => el.querySelector(sel)?.closest('.voo');
-function chegar(alvo, tl, t, de = {}) {
-  if (!alvo) return;
-  tl.from(alvo, { y: 420, rotationX: 28, autoAlpha: 0, duration: 1.8, ease: 'saida', ...de }, t);
-  const boia = alvo.querySelector('.boia');
-  gsap.to(boia, { y: -14, duration: 3.2 + Math.random(), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: Math.random() });
-}
-function sair(alvo, tl, t = 0, para = {}) {
-  if (alvo) tl.to(alvo, { x: 500, z: -600, autoAlpha: 0, duration: 1.1, ease: 'power2.in', ...para }, t);
-}
-const mostrarPasso = (el, sel) => { const a = el.querySelector(sel); gsap.set(a, { autoAlpha: 1 }); return a; };
+function sumirTelas() { telas.forEach((_, i) => gsap.to(st[i], { o: 0, duration: 0.4, overwrite: true, onUpdate: () => pintar(i) })); }
 
-/* ---------- Roteiro do texto de cada slide ---------- */
-const roteiros = {
-  's-capa': {
-    entrar(el, tl) {
-      const linhas = new SplitText(el.querySelector('h1'), { type: 'lines', mask: 'lines' });
-      tl.from(el.querySelector('.foto-palco'), { opacity: 0, duration: 1.05, ease: 'power1.out' }, 0)
-        .from(el.querySelector('.foto'), { x: 52, y: 14, scale: 1.30, duration: 3.6, ease: 'power2.out' }, 0)
-        .add(surgir(el.querySelector('.piloto-marca'), { y: 10 }), 0.25)
-        .from(linhas.lines, { yPercent: 108, duration: 1.02, ease: 'saida', stagger: 0.11 }, 0.39)
-        .add(surgir(el.querySelector('.sub'), { y: 17 }), 0.97)
-        .add(surgir(el.querySelector('.assinatura'), { y: 12 }), 1.2);
-    },
-    passos: [],
-  },
-  's-mudanca': {
-    entrar(el, tl) {
-      gsap.set(el.querySelectorAll('.passo'), { autoAlpha: 0 });
-      tl.from(el.querySelector('.foto'), { x: 16, y: 14, scale: 1.31, duration: 2.5, ease: 'power2.out' }, 0)
-        .add(surgir(el.querySelector('.piloto-marca'), { y: 10 }), 0.58)
-        .add(surgir(el.querySelector('.numero'), { y: 26, duration: 1.1 }), 0.67)
-        .add(surgir(el.querySelector('.frase'), { y: 24, duration: 1.0 }), 0.9)
-        .add(surgir(el.querySelector('.fonte'), { y: 8 }), 1.27);
-    },
-    passos: [
-      (el, tl) => tl.add(surgir(mostrarPasso(el, '.algoritmo'), { y: 22 }), 0),
-      (el, tl) => {
-        const cena = el.querySelector('.foto-palco');
-        const h = mostrarPasso(el, '.hipoteses');
-        tl.to(cena, { autoAlpha: 0, duration: 0.89, ease: 'power1.inOut' }, 0)
-          .to(cena.querySelector('.foto'), { x: 27, y: -23, duration: 0.89, ease: 'power2.inOut' }, 0)
-          .add(surgir(h.querySelector('.pergunta'), { y: 17 }), 0.59)
-          .from(h.querySelector('table'), { autoAlpha: 0, duration: 0.33, ease: 'power1.out' }, 0.76)
-          .add(surgir(h.querySelectorAll('thead, tbody tr'), { y: 10, duration: 0.64, stagger: 0.078 }), 0.76)
-          .add(surgir(h.querySelector('.veredito'), { y: 14 }), 1.2);
-      },
-    ],
-  },
-  's-metodo': {
-    entrar(el, tl) {
-      gsap.set(el.querySelectorAll('.passo'), { autoAlpha: 0 });
-      gsap.set(voo(el, '.fone-metodo'), { autoAlpha: 0 });
-      tl.add(palavras(el.querySelector('h2')), 0.3)
-        .add(surgir(el.querySelectorAll('.metricas .m'), { stagger: 0.15 }), 0.8);
-      el.querySelectorAll('.metricas .conta').forEach((c, i) => tl.add(contar(c), 0.85 + i * 0.15));
-    },
-    passos: [
-      (el, tl) => {
-        const am = mostrarPasso(el, '.amostra');
-        tl.to(el.querySelector('.metricas'), { autoAlpha: 0, y: -30, duration: 0.6, ease: 'power2.in' }, 0)
-          .add(surgir(am.children, { stagger: 0.14 }), 0.6);
-      },
-      (el, tl) => {
-        const v = voo(el, '.fone-metodo'); gsap.set(v, { autoAlpha: 1 }); chegar(v, tl, 0.2, { y: 520 });
-        const f = mostrarPasso(el, '.ficha');
-        tl.to(el.querySelector('.amostra'), { autoAlpha: 0, y: -30, duration: 0.6, ease: 'power2.in' }, 0)
-          .add(palavras(f.querySelector('.lead-ficha'), { stagger: 0.02 }), 0.6)
-          .add(surgir(f.querySelectorAll('.c, .mais'), { stagger: 0.07, y: 16 }), 0.9);
-      },
-    ],
-  },
-  's-achados': {
-    entrar(el, tl) {
-      const ls = el.querySelectorAll('.achado');
-      gsap.set([ls[1], ls[2], el.querySelector('.nota')], { autoAlpha: 0 });
-      tl.add(palavras(el.querySelector('h2')), 0.3).add(linhaAchado(ls[0]), 0.8);
-    },
-    passos: [
-      (el, tl) => { const l = el.querySelectorAll('.achado')[1]; gsap.set(l, { autoAlpha: 1 }); tl.add(linhaAchado(l), 0); },
-      (el, tl) => {
-        const l = el.querySelectorAll('.achado')[2]; gsap.set(l, { autoAlpha: 1 });
-        tl.add(linhaAchado(l), 0).add(surgir(mostrarPasso(el, '.nota')), 1);
-      },
-    ],
-  },
-  's-diagnostico': {
-    entrar(el, tl) {
-      tl.add(palavras(el.querySelector('h2')), 0.5).add(surgir(el.querySelector('.sub-d')), 0.9);
-      el.querySelectorAll('.lacuna').forEach((l, i) => {
-        const t0 = 1.2 + i * 0.35, esc = l.querySelector('.escala');
-        const s = +esc.dataset.stone, t = +esc.dataset.top, max = 40, pc = v => `${(v / max) * 100}%`;
-        const ms = esc.querySelector('.stone'), mt = esc.querySelector('.top'), lig = esc.querySelector('.ligacao');
-        gsap.set(ms, { left: pc(s) }); gsap.set(mt, { left: pc(t) }); gsap.set(lig, { left: pc(s), width: pc(t - s) });
-        tl.from(l.querySelector('.vezes'), { autoAlpha: 0, y: 50, duration: 1.2, ease: 'saida' }, t0)
-          .add(palavras(l.querySelector('h3'), { stagger: 0.03 }), t0 + 0.2)
-          .from(esc.querySelector('.eixo'), { scaleX: 0, transformOrigin: '0 50%', duration: 1, ease: 'meio' }, t0 + 0.3)
-          .from(ms, { autoAlpha: 0, y: 16, duration: 0.7, ease: 'saida' }, t0 + 0.6)
-          .from(mt, { left: pc(s), autoAlpha: 0, duration: 1.4, ease: 'meio' }, t0 + 0.9)
-          .from(lig, { scaleX: 0, duration: 1.4, ease: 'meio' }, t0 + 0.9);
-      });
-      tl.from(el.querySelector('.fonte'), { autoAlpha: 0, duration: 1 }, 2.8);
-    },
-    passos: [],
-  },
-  's-plataforma': {
-    entrar(el, tl) {
-      tl.add(palavras(el.querySelector('h2')), 0.3)
-        .add(palavras(el.querySelector('.sub'), { stagger: 0.015 }), 0.7)
-        .add(surgir(el.querySelectorAll('.etiqueta'), { x: -20, y: 0 }), 1.0);
-      chegar(voo(el, '.mac-plataforma'), tl, 0.3);
-      cicloEtiquetas(el);
-    },
-    passos: [
-      (el, tl) => {
-        clearInterval(el._ciclo);
-        el.querySelectorAll('.etiqueta').forEach(e => e.classList.remove('ativa'));
-        sair(voo(el, '.mac-plataforma'), tl, 0, { x: 300, y: 200 });
-        el.querySelectorAll('.cascata img').forEach((img, i) => {
-          gsap.set(img, { left: 740 + i * 150, top: 120 + i * 118, rotationY: -24, rotationX: 8, z: i * 70 });
-          tl.fromTo(img, { autoAlpha: 0, y: 300, z: -400 + i * 70, rotationY: -50 },
-            { autoAlpha: 1, y: 0, z: i * 70, rotationY: -24, duration: 1.4, ease: 'saida' }, 0.35 + i * 0.12);
-        });
-      },
-    ],
-  },
-  's-mcp': {
-    entrar(el, tl) {
-      tl.add(palavras(el.querySelector('h2')), 0.3)
-        .add(palavras(el.querySelector('.sub'), { stagger: 0.015 }), 0.7)
-        .add(surgir(el.querySelectorAll('.ferramenta'), { x: -20, y: 0 }), 1.0);
-      chegar(voo(el, '.mac-mcp'), tl, 0.3);
-      tocar(el.querySelector('.mac-mcp'));
-    },
-    passos: [],
-  },
-  's-criativos': {
-    entrar(el, tl) {
-      gsap.set(el.querySelector('.destaque-criativo'), { autoAlpha: 0 });
-      tl.add(palavras(el.querySelector('h2')), 0.5);
-      el.querySelectorAll('.arco .fone').forEach((f, i) => {
-        const d = i - 2.5;
-        gsap.set(f, { left: 960 + d * 290 - 108, rotationY: d * -10, z: -Math.abs(d) * 90, y: Math.abs(d) * 12, rotationZ: d * 0.8 });
-        chegar(f.closest('.voo'), tl, 0.6 + Math.abs(d) * 0.12, { y: 700, rotationX: 40 });
-      });
-    },
-    passos: [
-      (el, tl) => {
-        el.querySelectorAll('.arco .fone').forEach((f, i) => {
-          if (i === 2) { gsap.set(f.closest('.voo'), { zIndex: 10 }); tl.to(f, { left: 380, y: 40, z: 0, scale: 1.35, rotationY: 14, rotationZ: 0, duration: 1.4, ease: 'meio' }, 0); }
-          else {
-            const k = i < 2 ? i : i - 1;
-            gsap.set(f.closest('.voo'), { zIndex: 5 - k }); tl.to(f, { left: 110 + k * 55, y: 30 + k * 6, z: -200 - k * 60, scale: 1.05, rotationY: 30, rotationZ: -1, duration: 1.4, ease: 'meio' }, 0.04 * k);
-          }
-        });
-        const d = mostrarPasso(el, '.destaque-criativo');
-        tl.add(palavras(d.querySelector('.q'), { stagger: 0.03 }), 0.7)
-          .add(surgir(d.querySelectorAll('.itens div'), { stagger: 0.12 }), 1.2);
-      },
-    ],
-  },
-  's-rigor': {
-    entrar(el, tl) {
-      tl.add(palavras(el.querySelector('h2')), 0.3);
-      el.querySelectorAll('.selo-c').forEach((s, i) => {
-        const q = s.querySelector('.qt'); q.dataset.ate = q.textContent;
-        tl.from(s, { autoAlpha: 0, y: 40, duration: 1, ease: 'saida' }, 0.8 + i * 0.12).add(contar(q, { duration: 1.4 }), 0.8 + i * 0.12);
-      });
-      tl.from(el.querySelector('.garantias'), { autoAlpha: 0, duration: 0.8 }, 1.6)
-        .add(surgir(el.querySelectorAll('.garantias div'), { stagger: 0.12 }), 1.7);
-    },
-    passos: [],
-  },
-  's-fim': {
-    entrar(el, tl) {
-      tl.from(el.querySelector('.obrigado'), { autoAlpha: 0, y: 40, filter: 'blur(12px)', duration: 1.6, ease: 'saida' }, 0.4)
-        .add(palavras(el.querySelector('h2')), 0.9)
-        .add(surgir(el.querySelectorAll('.passo-f'), { stagger: 0.14 }), 1.4);
-    },
-    passos: [],
-  },
-};
-
-function linhaAchado(l) {
-  return gsap.timeline()
-    .from(l, { autoAlpha: 0, y: 30, duration: 0.9, ease: 'saida' }, 0)
-    .from(l.querySelector('.mult'), { autoAlpha: 0, y: 40, duration: 1.1, ease: 'saida' }, 0.1)
-    .add(palavras(l.querySelector('h3'), { stagger: 0.03 }), 0.25)
-    .from(l.querySelectorAll('.desc p, .selo'), { autoAlpha: 0, duration: 0.6 }, 0.7)
-    .from(l.querySelectorAll('.enche'), { scaleX: 0, duration: 1.3, ease: 'meio', stagger: 0.18 }, 0.4);
-}
-
-// Etiquetas da plataforma acendem junto com a tela do notebook (enquanto não há vídeo).
-function cicloEtiquetas(el) {
-  const ap = el.querySelector('.mac-plataforma');
-  if (tocar(ap)) return;
-  const img = ap.querySelector('.tela img');
-  const etq = [...el.querySelectorAll('.etiqueta')];
-  let i = 0;
-  const acender = () => {
-    etq.forEach((e, k) => e.classList.toggle('ativa', k === i));
-    gsap.fromTo(img, { autoAlpha: 0.3 }, { autoAlpha: 1, duration: 0.5 });
-    img.src = `locais/telas/${etq[i].dataset.tela}-dark.png`;
-    i = (i + 1) % etq.length;
+/* ---------- slide de leitura: a agulha cruza a faixa de quadros, a onda e a fala ---------- */
+// centros dos 8 quadros na tela e o tempo de cada um no vídeo (s): o eixo é o da faixa, não linear no tempo
+const QX = [0, 1, 2, 3, 4, 5, 6, 7].map(i => 215 + i * 1490 / 7), QT = [0, 1, 2, 3, 44.64, 66.96, 109.6, 111.1];
+const X0 = 120, X1 = 1800;   // começo e fim da faixa e da onda: a agulha vai de ponta a ponta
+const tempoEm = x => { if (x <= QX[0]) return 0; for (let i = 0; i < 7; i++) if (x <= QX[i + 1]) return QT[i] + (QT[i + 1] - QT[i]) * (x - QX[i]) / (QX[i + 1] - QX[i]); return QT[7]; };
+const xEm = t => { for (let i = 0; i < 7; i++) if (t <= QT[i + 1]) return QX[i] + (QX[i + 1] - QX[i]) * (t - QT[i]) / (QT[i + 1] - QT[i]); return QX[7]; };
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function leitura(el, k, entrando) {
+  const agulha = el.querySelector('.cabeca-l'), badge = agulha.querySelector('b');
+  const figs = [...el.querySelectorAll('.faixa-l figure')], palavras = [...el.querySelectorAll('.fala-l span')];
+  const barras = [...el.querySelectorAll('.onda-l i')], bx = barras.map((_, i) => 120 + (i + 0.5) * 1680 / barras.length);
+  const pos = { x: X0 };
+  const pintar = () => {
+    agulha.style.left = `${pos.x}px`; badge.textContent = mmss(tempoEm(pos.x));
+    figs.forEach((f, i) => f.classList.toggle('lit', pos.x >= QX[i] - 4 && k === 1));
+    const t = tempoEm(pos.x);   // o gancho dura ~5 s: as palavras acendem nesse trecho, como karaokê
+    palavras.forEach((p, i) => p.classList.toggle('dita', k >= 1 && t >= (i / palavras.length) * 5.0));
+    barras.forEach((b, i) => b.classList.toggle('ouvida', k === 1 && bx[i] <= pos.x));   // a onda acende atrás da agulha
   };
-  clearInterval(el._ciclo);
-  setTimeout(acender, 1500);
-  el._ciclo = setInterval(acender, 3200);
-}
-// Toca o vídeo da tela, se o arquivo existir; devolve se tocou.
-function tocar(ap) {
-  const v = ap?.querySelector('video');
-  if (!v) return false;
-  const iniciar = () => { v.classList.add('pronto'); v.currentTime = 0; v.play().catch(() => {}); };
-  if (v.readyState >= 2) { iniciar(); return true; }
-  v.addEventListener('loadeddata', iniciar, { once: true });
-  return false;
-}
-
-/* ---------- Navegação ---------- */
-let atual = -1, passo = 0, tlAtual = null;
-
-function resetar(el, i) {
-  clearInterval(el._ciclo);
-  gsap.killTweensOf(el.querySelectorAll('*'));
-  el.innerHTML = originais[i];
-  gsap.set(el, { clearProps: 'all' });
-}
-
-function aplicarFundo(el, d) {
-  const f = el.dataset.fundo;
-  palco.classList.toggle('em-verde', f === 'verde');
-  gsap.to(fundos.listras, { opacity: f === 'listras' ? 1 : 0, duration: d, ease: 'meio' });
-  gsap.to(fundos.verde, { opacity: f === 'verde' ? 1 : 0, duration: d, ease: 'meio' });
-  estudio?.aurora(f === 'aurora' ? 1 : f === 'aurora-fraca' ? 0.35 : 0, d * 1.3);
-  const n = slides.indexOf(el) + 1;
-  secao.innerHTML = el.dataset.secao ? `<b>${el.dataset.secao}</b>${String(n).padStart(2, '0')} / ${slides.length}` : '';
-}
-
-function mostrar(i, ate = 0, { instantaneo = false, primeira = false } = {}) {
-  const novo = slides[i];
-  const velho = atual >= 0 && atual !== i ? slides[atual] : null;
-  const mudaParaVerde = velho?.id === 's-capa' && novo.id === 's-mudanca' && !instantaneo;
-  tlAtual?.progress(1);
-  if (velho && !mudaParaVerde) {
-    gsap.to(velho, { autoAlpha: 0, y: -20, duration: instantaneo ? 0 : 0.45, ease: 'power2.in',
-      onComplete: () => { velho.classList.remove('ativo'); resetar(velho, slides.indexOf(velho)); } });
+  gsap.killTweensOf(pos);
+  if (entrando && k === 0) {
+    // o cartão do Reel pousa no lugar do 3º quadro; os outros quadros saem de trás dele para os seus lugares
+    const faixa = el.querySelector('.faixa-l'), passo = 1490 / 7;
+    const pousa = cartaoVoando ? 1.32 : 0.35;
+    gsap.set(faixa, { opacity: 1, y: 0 });
+    figs.forEach((f, i) => {
+      gsap.killTweensOf(f);
+      if (i === 2) { gsap.set(f, { x: 0, opacity: 0, zIndex: 2 }); gsap.to(f, { opacity: 1, duration: cartaoVoando ? 0.08 : 0.4, delay: pousa }); return; }
+      gsap.set(f, { x: (2 - i) * passo, opacity: 0, zIndex: 1, scale: 0.94 });
+      gsap.to(f, { x: 0, scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out', delay: pousa + 0.12 + Math.abs(i - 2) * 0.05 });
+    });
+  } else if (entrando) {   // entrou direto na segunda etapa (voltando ou pulando): faixa já montada
+    gsap.to(el.querySelector('.faixa-l'), { opacity: 1, y: 0, duration: 0.6, delay: 0.3 });
+    figs.forEach(f => { gsap.killTweensOf(f); gsap.set(f, { x: 0, scale: 1, opacity: 1 }); });
   }
-  resetar(novo, i);
-  novo.classList.add('ativo');
-  atual = i; passo = ate;
-  if (!novo.classList.contains('piloto')) iniciarEstudio();
-  aplicarFundo(novo, instantaneo ? 0 : 1.2);
-
-  const r = roteiros[novo.id];
-  const tl = gsap.timeline({ delay: velho && !instantaneo && !mudaParaVerde ? 0.3 : 0 });
-  const tl3d = gsap.timeline();
-  r.entrar(novo, tl);
-  if (mudaParaVerde) {
-    // A diagonal que ilumina o notebook continua como a borda do plano verde.
-    gsap.set(novo, { zIndex: 5 });
-    tl.fromTo(novo,
-      { clipPath: 'polygon(133% 0%, 155% 0%, 155% 100%, 109% 100%)' },
-      { clipPath: 'polygon(-1% 0%, 155% 0%, 155% 100%, -25% 100%)', duration: 1.12, ease: 'meio' }, 0)
-      .call(() => {
-        velho.classList.remove('ativo');
-        resetar(velho, slides.indexOf(velho));
-        gsap.set(novo, { clearProps: 'clipPath,zIndex' });
-      }, [], 1.13);
+  el.classList.toggle('passo-0', k === 0);
+  pos.x = X0; pintar();
+  if (k === 1) {   // áudio e fala: a onda se desenha e a agulha cruza tudo em velocidade constante
+    gsap.fromTo(barras, { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: 'power2.out', stagger: 0.0035, delay: 0.3 });
+    gsap.to(pos, { x: X1, duration: 2.9, delay: 1.0, ease: 'none', onUpdate: pintar });
   }
-  estudio?.aplicar(novo.id, ate, tl3d, primeira);
-  for (let k = 0; k < ate; k++) { tl.progress(1); const t2 = gsap.timeline(); r.passos[k](novo, t2); t2.progress(1); }
-  if (ate > 0 || instantaneo) { tl.progress(1); tl3d.progress(1); }
-  tlAtual = tl;
-  history.replaceState(null, '', `#${atual + 1}.${passo}`);
 }
 
-function avancar() {
-  if (atual < 0) { mostrar(0, 0, { primeira: true }); return; }
-  const r = roteiros[slides[atual].id];
-  if (passo < r.passos.length) {
-    tlAtual?.progress(1);
-    const tl = gsap.timeline();
-    r.passos[passo](slides[atual], tl);
-    estudio?.passo(slides[atual].id, passo, gsap.timeline());
-    passo++;
-    tlAtual = tl;
-    history.replaceState(null, '', `#${atual + 1}.${passo}`);
-  } else if (atual < slides.length - 1) mostrar(atual + 1);
+/* ---------- slide do Gemini: os quadros vão da faixa para o mosaico de entrada e voltam à faixa com as marcas ---------- */
+const MOSAICO = i => ({ x: 120 + (i % 4) * (95 + 12), y: 262 + Math.floor(i / 4) * (169 + 12), scale: 0.5 });
+const FAIXA = i => ({ x: 120 + i * 1490 / 7, y: 285, scale: 1 });
+function gemini(el, k, entrando, vindoDaLeitura) {
+  const anterior = el._k ?? -1; el._k = k;
+  const figs = [...el.querySelectorAll('.gm-quadros figure')];
+  const fios = [...el.querySelectorAll('.gm-fios path')], linhas = [...el.querySelectorAll('.gm-json .j')];
+  const chaves = [...el.querySelectorAll('.grupos-l .chave')], chips = [...el.querySelectorAll('.grupos-l .chip-l')];
+  gsap.killTweensOf([...figs, ...fios, ...linhas, ...chaves, ...chips]);
+  const naFaixa = k >= 2;
+  // quadros: mosaico de entrada (cliques 1 a 3) ou faixa (4 e 5); vindo do slide anterior, saem do lugar da faixa
+  figs.forEach((f, i) => {
+    const alvo = naFaixa ? FAIXA(i) : MOSAICO(i);
+    if (entrando && !naFaixa && vindoDaLeitura) gsap.set(f, { ...FAIXA(i), opacity: 1 });
+    else if (entrando) gsap.set(f, { ...alvo, opacity: 0 });
+    gsap.to(f, { ...alvo, opacity: 1, duration: entrando && vindoDaLeitura ? 1.1 : 0.9, ease: 'power3.inOut', delay: i * 0.03 });
+  });
+  // fios de entrada se desenham no 1º clique
+  if (k === 0) fios.forEach((p, i) => { const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.7, delay: 0.9 + i * 0.15, ease: 'power2.inOut' }); });
+  // resposta em JSON, linha por linha
+  if (k === 1) gsap.fromTo(linhas, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.14, delay: 0.5 });
+  else gsap.set(linhas, { opacity: k > 2 ? 0 : 0 });
+  if (!naFaixa) { gsap.to([...chaves, ...chips], { opacity: 0, duration: 0.3 }); return; }
+  if (entrando) { gsap.to([...chaves, ...chips], { opacity: 1, x: 0, y: 0, duration: 0.5, delay: 0.4 }); return; }
+  // os quadros voltam à faixa e a ficha sobe para cada trecho
+  const tl = gsap.timeline({ delay: 0.9 });
+  tl.fromTo(chaves, { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, 0);
+  tl.fromTo(chips, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, 0.05);
 }
 
-function voltar() {
-  if (passo > 0) mostrar(atual, passo - 1, { instantaneo: true });
-  else if (atual > 0) mostrar(atual - 1, roteiros[slides[atual - 1].id].passos.length);
+/* ---------- slides: o que o vidro e a parede fazem em cada etapa ---------- */
+const SLIDES = [
+  { id: 's-capa', vidro: 'capa', parede: 'oculto' },
+  { id: 's-mudanca', vidro: 'feed', parede: 'oculto' },
+  { id: 's-metodo', vidro: 'mergulho', parede: k => ['reels', 'amostra'][k] },
+  { id: 's-leitura', vidro: 'vazio', parede: 'leitura', leitura: true },
+  { id: 's-gemini', vidro: 'vazio', parede: 'oculto', gemini: true },
+  { id: 's-achados', vidro: 'vazio', parede: 'oculto' },
+  { id: 's-diagnostico', vidro: 'vazio', parede: 'oculto' },
+  { id: 's-plataforma', vidro: 'canelado', parede: 'oculto', telas: true },
+  { id: 's-mcp', vidro: 'vazio', parede: 'oculto' },
+  { id: 's-desafios', vidro: 'desafios', parede: 'oculto' },
+  { id: 's-obrigado', vidro: 'qr', parede: 'oculto' },
+];
+SLIDES.forEach(S => { S.el = document.getElementById(S.id); S.passos = +S.el.dataset.passos; });
+const etapas = SLIDES.flatMap((S, s) => Array.from({ length: S.passos + 1 }, (_, k) => ({ s, k })));
+const val = (v, k) => (typeof v === 'function' ? v(k) : v);
+const visivel = (el, k) => k >= +(el.dataset.de || 0) && k <= (el.dataset.ate != null ? +el.dataset.ate : 99);
+
+let poseAtual = null, paredeAtual = 'oculto', capaVista = false, cartaoVoando = false;
+function fundo(S, k) {
+  const pv = val(S.vidro, k), pp = val(S.parede, k);
+  if (vidro && pv !== poseAtual) {
+    if (pv === 'capa' && !capaVista) vidro.entrarCapa();
+    else if (pv === 'fileira' && poseAtual !== 'destaque') vidro.sequencia([['semente', 0.4, 1.0], ['fileira', 1.5, 1.7]]);   // um vidro se divide em seis
+    else vidro.pose(pv, pv === 'mergulho' ? 1.5 : pv === 'feed' ? 1.9 : 1.7);
+    poseAtual = pv; if (pv === 'capa') capaVista = true;
+  }
+  cartaoVoando = false;
+  if (pp !== paredeAtual) { cartaoVoando = parede.aplicar(pp) === true; paredeAtual = pp; }
 }
 
-addEventListener('keydown', e => {
-  if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(e.key)) { e.preventDefault(); avancar(); }
-  else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(e.key)) { e.preventDefault(); voltar(); }
-  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-  else if (e.key === 'Home') mostrar(0);
-  else if (e.key === 'End') mostrar(slides.length - 1);
+function contar(el) {
+  el.querySelectorAll('[data-conta]').forEach(n => {
+    const fim = +n.dataset.conta, o = { v: 0 };
+    n.textContent = '0';
+    gsap.to(o, { v: fim, duration: 1.8, ease: 'power3.out', delay: 0.6, onUpdate: () => { n.textContent = Math.round(o.v).toLocaleString('pt-BR'); } });
+  });
+}
+
+function mostrar(S, k, entrando, primeiro) {
+  const el = S.el;
+  el.classList.add('ativo');
+  const itens = [...el.querySelectorAll('.anima:not([data-manual])')];   // data-manual: animado à parte (faixa de quadros)
+  const sai = itens.filter(e => !visivel(e, k)), entra = itens.filter(e => visivel(e, k) && (entrando || +gsap.getProperty(e, 'opacity') < 0.99));
+  gsap.to(sai, { opacity: 0, y: -14, duration: 0.4, ease: 'power2.in', overwrite: true });
+  // data-atraso: espera o vidro terminar de se mover antes de o texto entrar
+  const atrasoBase = primeiro ? 1.1 : entrando ? 0.45 : 0.3;
+  entra.forEach((e, i) => gsap.fromTo(e, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out',
+    delay: (e.dataset.atraso ? +e.dataset.atraso : atrasoBase) + i * 0.09, overwrite: true }));
+  const barras = entra.flatMap(e => [...e.querySelectorAll('.barra u, .cmp-linha u, .conc-l u, .chip-l u')]).filter((u, i, a) => a.indexOf(u) === i);
+  if (barras.length) gsap.fromTo(barras, { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power3.out', stagger: 0.07, delay: entrando ? 0.9 : 0.6 });
+  if (entrando) {
+    if (S.id === 's-metodo' && k === 0) contar(el);
+  }
+  if (S.telas) irTelas(k - 1, entrando);
+  fundo(S, k);
+  if (S.leitura) leitura(el, k, entrando);
+  if (S.gemini) gemini(el, k, entrando, vindoDe === 's-leitura');
+}
+function esconder(S) {
+  const el = S.el;
+  gsap.to(el.querySelectorAll('.anima'), { opacity: 0, duration: 0.4, ease: 'power2.in', overwrite: true,
+    onComplete: () => { if (SLIDES[etapas[atual]?.s] !== S) el.classList.remove('ativo'); } });
+  if (S.telas) sumirTelas();
+}
+
+let atual = -1;
+let vindoDe = null;   // id do slide anterior (o do Gemini continua os quadros do slide de leitura)
+function ir(n) {
+  if (n < 0 || n >= etapas.length || n === atual) return;
+  const de = etapas[atual], para = etapas[n];
+  const Sde = de && SLIDES[de.s], Spara = SLIDES[para.s];
+  const primeiro = !de;
+  atual = n;
+  vindoDe = Sde?.id ?? null;
+  if (Sde !== Spara) { if (Sde) esconder(Sde); mostrar(Spara, para.k, true, primeiro); }
+  else mostrar(Spara, para.k, false, false);
+}
+
+addEventListener('keydown', ev => {
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(ev.key)) { ev.preventDefault(); ir(atual + 1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(ev.key)) { ev.preventDefault(); ir(atual - 1); }
+  if (ev.key === 'f' || ev.key === 'F') document.documentElement.requestFullscreen?.();
 });
-addEventListener('click', e => { if (e.button === 0) avancar(); });
-addEventListener('contextmenu', e => { e.preventDefault(); voltar(); });
-addEventListener('mousemove', e => estudio?.mouse((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1));
-setTimeout(() => { document.getElementById('dica').style.opacity = 0; }, 4000);
-
-const [s0, p0] = (location.hash.slice(1) || '1.0').split('.').map(Number);
-const inicio = Math.min(Math.max((s0 || 1) - 1, 0), slides.length - 1);
-document.fonts.ready.then(() => {
-  if (gravando) window.__teste = { avancar };
-  else mostrar(inicio, Math.min(p0 || 0, roteiros[slides[inicio].id].passos.length), { instantaneo: inicio !== 0, primeira: inicio === 0 });
-});
+palco.addEventListener('click', () => ir(atual + 1));
+window.__teste = { avancar: () => ir(atual + 1), etapas: etapas.length };
+if (!q.has('gravar')) ir(+(q.get('etapa') || 0));

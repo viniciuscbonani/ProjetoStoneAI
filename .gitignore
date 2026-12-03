@@ -19,3 +19,7 @@ data/interim/validacao.html
 data/logs/
 data/uploads/
 data/imagens/
+
+# Apresentação: arquivos locais (prints, mídia de terceiros, vídeos) e dependências
+apresentacao/locais/
+apresentacao/node_modules/
