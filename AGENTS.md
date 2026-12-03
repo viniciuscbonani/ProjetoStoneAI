@@ -255,3 +255,155 @@ orquestrador (Gemini com ferramentas) ⇄ ferramentas → coletar → redator (a
     cartões de métrica, grade de três passos com números em círculos, cartões dentro de cartões.
 - Uso: `from agente import executar; executar({"mode": "analisar", "query": "..."})`. Log em
   `data/logs/agente.jsonl`.
+
+## Apresentação (25/11) — estado e briefing para o próximo agente
+Deck em HTML em `apresentacao/` (10 slides, ~8 min, entrega presencial em 25/11). O Vinícius reprovou o visual
+(24/11, várias rodadas: "muito abaixo das referências, em todos os aspectos"). O próximo agente deve **refazer o
+visual a partir das referências**, mantendo conteúdo, números e roteiro.
+
+**Onde está cada coisa** (`apresentacao/locais/` fica fora do Git, mas existe na máquina):
+- **Referências aprovadas**: `locais/referencias.html` (página com as 20) e as imagens em `locais/referencias/`
+  (A1–A5, B1–B5, C1–C6, D1–D4, do Dribbble). Aprovadas: **A** (escuro cinematográfico: aparelho com luz de estúdio
+  em fundo preto), **B** (aparelho flutuando sobre fundo verde/cor forte) e **D** (vidro/aurora de luz, como respiro),
+  alternando entre si; **C** (telas flutuando em perspectiva) só para mostrar várias telas ou Reels de uma vez.
+- **Deck atual**: `index.html`, `deck.css`, `src/deck.js` (navegação, texto com GSAP SplitText) e `src/estudio.js`
+  (three.js: aurora e a parede de 144 cartões de Reel do slide 3, **a única parte que ele aprovou**). Prints de cada
+  etapa em `locais/deck-atual/00.jpg`…`17.jpg`. Compilar: `npm install && npm run build` (gera `deck.bundle.js`,
+  abre direto do arquivo). Teclas ← → e F.
+- **Versões anteriores, reconstruídas** (para comparar): `v1.html` (símbolo 3D da Stone girando, `src/v1/`,
+  `npm run v1`) e `v2.html` (notebook, celulares e parede de Reels em three.js, `src/v2/`, `npm run v2`); prints em
+  `locais/v1/`, `locais/v2/` e folhas-resumo `locais/v1-folha.jpg`, `locais/v2-folha.jpg`.
+- **Teste reprovado de movimento contínuo** (capa → plataforma): `teste.html`, `teste.css`, `src/teste.js`
+  (`npm run teste`); prints em `locais/teste-atual/` e vídeo em `locais/videos/teste-capa-plataforma.mp4`.
+- **Estética da plataforma**: prints 2x das telas em `locais/telas/{panorama,diagnostico,perguntar,criar,avaliar,
+  inicio}-{dark,light}.png` e o código do front em `web/` (cores Odin da Stone em `web/src/main.tsx`: verde #00DB00
+  com texto escuro, texto verde #005700, cinzas "sage"; fonte Geist; estilo limpo tipo Linear, ver seção do Agente).
+  Logo plano em `apresentacao/img/stone-logo.svg` e símbolo em `apresentacao/img/stone-simbolo.svg`.
+- **Material do conteúdo**: capas dos 6 criativos em `apresentacao/img/criativo{1..6}_capa.jpg` (864×1536), quadros de
+  Reels do top em `locais/reels/r0..r15.jpg` e da @impulsostone em `locais/reels/stone{1,2,3}.jpg`.
+- **Mockups**: `locais/mockups/macbook-recorte.png` e `iphone-frente-recorte.png` (Shots.so grátis, só de frente,
+  tela vazada; medidas da tela em `teste.css`). Os PNGs originais com tela verde estão na mesma pasta.
+
+**O que foi tentado e reprovado** (não repetir):
+1. Símbolo da Stone em 3D girando (three.js): "não combina, prefiro logo plano".
+2. Notebook e celulares modelados à mão em three.js: "os modelos estão horríveis".
+3. Mockups de frente do Shots girados em CSS 3D, com entrada e saída por slide: "surgem e do nada mudam para algo
+   mais de lado", sem animação de verdade.
+4. Os mesmos mockups numa camada contínua que viaja entre slides (teste): "tá horrível".
+Também reprovado: rótulo de seção com bolinha verde ao lado ("evidência de IA"). Diagnóstico: as referências A e B
+são **renders 3D** (aparelho em 3/4, luz e sombra reais); mockup de frente girado não chega lá.
+
+**Restrições e caminhos**:
+- O Rotato (app.rotato.app, login Google do Vinícius no Chrome) faz renders e clipes animados em 3/4 de verdade
+  ("Laptop Subtle Turn", "Phone Spin up"...), mas o plano grátis põe marca d'água; o Pro resolve (decisão de compra
+  dele). O Shots.so grátis não tem marca d'água, mas só exporta de frente, em 1920×1440; inclinação 3D é paga.
+- O navegador do app do Claude não tem WebGL (a GPU do Electron falha nesta máquina); o Chrome tem.
+- Para conferir movimento, print não basta: `apresentacao/ferramentas/gravar.mjs` grava quadro a quadro com o relógio
+  da página controlado (30 fps) e `ferramentas/prints.mjs` tira um print por etapa (playwright-core, Chromium em
+  `~/.cache/ms-playwright`, WebGL por swiftshader). Servidor local: `python3 -m http.server 8767` em `apresentacao/`.
+- Vídeos de tela da plataforma e do MCP (`locais/videos/plataforma.mp4`, `mcp.mp4`) ainda não foram gravados.
+
+**Nova direção (24/11, à noite)**: sem mockup de aparelho. O produto aparece só em **prints planos** (cantos
+arredondados, sombra, saindo pela borda, esfumados no preto, ou vários num plano em perspectiva, a mesma técnica da
+parede de Reels); 3D só em formas abstratas de **vidro verde** (three.js, `MeshPhysicalMaterial` com transmissão,
+dispersão e iridescência sobre uma luz verde atrás; `RoomEnvironment` como reflexo), como respiro nos slides 1, 9 e 10.
+- Protótipo: `prototipo.html`, `prototipo.css`, `src/prototipo.js`, `src/vidro.js` (`npm run prototipo`); capa com o
+  vidro (`?forma=anel` ou `?forma=placas`) e slide 6 (visão geral das 5 telas em perspectiva → cada tela plana em foco).
+  Prints em `locais/prototipo/`, vídeo em `locais/videos/prototipo-capa-plataforma.mp4`. As telas têm 1600 px e
+  encolhem na visão geral (escalar para cima borra). `gsap.ticker.lagSmoothing(0)`: sem isso, no Chromium sem GPU as
+  animações andam em câmera lenta.
+- Referências novas em `locais/referencias2/` (G vidro, P produto sem mockup, M várias telas; folhas `folha-*.jpg`).
+- A tela Criar em `locais/telas/` tem as imagens vazias; tirar um print novo com capa e cenas geradas.
+- O Vinícius reprovou o anel de vidro ("só bonito, não representa nada") e os Reels como fio de todos os slides
+  (25/11). Pediu um elemento que represente o projeto. Caminhos propostos, com referências em `locais/referencias3/`:
+  **prisma e espectro** (A: Reels = luz, método = prisma, 24 campos = espectro, achados = faixas acesas,
+  @impulsostone = espectro com faixas faltando), **lâminas de vidro** 9:16 (B) e **feixe de impulso** verde (C).
+- Escolha dele (25/11): gostou de **A5** (vidro canelado) e **A7** (lâminas de vidro em leque, como B3), em verde-clarinho;
+  os C são genéricos (descartados). Protótipo atual em `src/laminas.js`: pilha de 30 lâminas em leque (vidro
+  translúcido, reflexo de um estúdio de painéis menta e brancos montado à mão, não `RoomEnvironment`), em destaque na
+  capa, descendo e virando fundo no slide 2 (poses `capa`, `fundo`, `canto`), e o fundo canelado (shader) atrás das
+  telas da plataforma. Com lâmina opaca, as faces saíam pretas; translúcida e virada para a luz, acendem. Prints
+  `locais/prototipo/laminas-*.jpg` e `canelado-*.jpg`, vídeo `locais/videos/prototipo-laminas.mp4`.
+
+**Deck final (25/11)**: `index.html`, `deck.css`, `src/deck.js` (`npm run build` → `deck.bundle.js`). O fio visual é o
+**celular de vidro**: placa 9:16 de vidro grosso e reto, inclinada com o topo para a direita (escolhida pelo Vinícius
+entre formas abstratas; o "gelatinoso" ondulado foi reprovado). `src/vidro.js` desenha até 6 placas por raymarching num
+shader WebGL2 de tela cheia (refração, dispersão, estúdio verde-claro feito à mão; a capa de um criativo pode ficar
+dentro, num plano no meio da espessura) e também o fundo de todo o deck (brilho verde; luz de vidro canelado A5 na
+plataforma). Poses em `POSES`: capa (vazio) → saida (slide 2) → fileira/destaque (6 capas, slide 8) → fim (com a capa
+3 dentro). `src/parede.js`: a parede de Reels aprovada, com o modo `feed` (cartões apagados, slide 2) antes de `reels`,
+`amostra` e `foco` (slide 3); só cartões longe do texto viram top/controle. Etapas por `data-passos` na seção e
+`data-de`/`data-ate` nos elementos `.anima`. `?q=0.6` baixa a resolução do vidro; `?etapa=N` abre numa etapa. Prints em
+`locais/deck-novo/`, vídeo de reserva em `locais/videos/deck-reserva.mp4`. Pesquisa de formas e testes do vidro em
+`locais/pesquisa/` (formas mais comuns em decks: fita, cristal, esfera; `redondo/formas.html` renderiza cada uma).
+Sem rótulos no topo, sem contador e sem nota de fonte em letra pequena (pedido de 25/11).
+Transições do vidro (25/11, depois da validação): a forma se deforma em vez de só deslizar. Torção em torno do eixo
+longo (`tor`, na entrada da capa e no fim), divisão líquida (`nascerDe`: capa → 6 placas do "feed de vidro" no slide 2;
+1 → 6 criativos no slide 8) e fusão (`fundirEm`: os 6 entram no destaque), com união suave (`liga`) entre as placas.
+No slide 3 as placas mergulham torcendo e a parede de Reels entra voando, na posição aprovada (o feed de cartões
+apagados no slide 2 e o deslocamento da parede para a direita foram reprovados: "antes era melhor"). Na etapa da ficha,
+um único Reel do top vem para a frente (os cartões translúcidos ficavam "meio verdes").
+Top, comuns e o Reel da ficha são escolhidos pela posição projetada na tela (faixa central à direita do texto); por
+índice de coluna caíam na borda direita. Placas que nascem por divisão saem com a opacidade e a pose da mãe e com a
+fusão começando em 0 (antes nasciam transparentes e a união abria furos), e todas balançam na mesma fase. O feed de
+vidro usa posições calculadas pela perspectiva (antes as placas ficavam escondidas atrás da primeira). Desempenho: o
+vidro ajusta a resolução sozinho (0,5 a 0,9 da tela, pela média de 40 quadros; `?q=` fixa); as telas da plataforma
+usam sombra leve e degradê por cima no lugar de máscara num contexto 3D.
+Slide **"Como cada Reel foi lido"** (25/11, pedido da avaliação do case: mostrar o processo de análise dos vídeos),
+logo depois de "Como medimos": estações à esquerda (coleta e seleção, quadros e áudio, transcrição, leitura no Gemini,
+conferência), o Reel de exemplo DettqnjB8Kq (@penteadokaique, "vinho de 900 reais", top, 111,6 s) num celular de vidro
+no meio (pose `leitura`) e o material real de cada etapa à direita: métricas e a conta da taxa, os 8 quadros, a
+transcrição, a ficha e a concordância com a segunda leitura (`concordancia_validacao_claude_revisada.csv`). Quadros
+copiados para `locais/exemplo/` (fora do Git). Para caber no tempo, saíram a etapa da ficha do slide 3 e a etapa
+Diagnóstico da plataforma. Os celulares do feed (slide 2) mostram Reels reais: o atlas do vidro tem 18 imagens
+(6×4, 512×910: criativos 0-5, Reels 6-16, exemplo 17, QR codes 18-19), e a imagem entra e sai em fade (`img` por placa).
+Ajustes pedidos (25/11): menos texto no slide de leitura (estações só com o nome; 436% grande, quadros, onda real do
+áudio com o gancho em verde, ficha em blocos, barras de concordância); o Reel do vinho é um dos cartões do top na
+parede e voa até o lugar do celular de vidro (modo `leitura` em `parede.js`) antes de o vidro aparecer em volta; no
+slide 3 os vidros do feed só recuam e somem (antes giravam e pareciam se fundir). Slide **Obrigado** separado: o celular
+se divide em dois quadrados de vidro (`dim` por placa, pose `qr`) com os QR codes de `img/qr-linkedin.png` e
+`img/qr-github.png` (gerados por `ferramentas/qr.py NOME URL`; o do LinkedIn ainda é provisório até o Vinícius mandar o
+link). O slide "Testar na @impulsostone" vai virar próximos passos do projeto, depois de ele escolher as opções.
+Rodada seguinte (25/11): o celular de vidro do slide de leitura foi reprovado ("qualidade péssima": o vidro roda em
+resolução reduzida e o quadro original tem 360×640). O slide virou uma **linha do tempo que vira ficha** (referências
+em `locais/pesquisa/analise/`, V9/V10/V8/V2/V3): os 8 quadros numa faixa, a onda real do áudio amostrada no mesmo eixo
+da faixa (não linear no tempo; gancho em verde), a fala em karaokê, uma agulha verde que cruza tudo (`leitura()` em
+`deck.js`, eixo `QX`/`QT`) e, embaixo, a ficha em "campo: valor" com a concordância da segunda leitura. O cartão do
+Reel sai da parede e pousa como o 3º quadro da faixa. QR codes agora são SVG nítidos por cima de quadrados de vidro
+parados (`img/qr-*.svg`, LinkedIn https://www.linkedin.com/in/vinicius-correa-bonani). Próximos passos (linha
+escolhida por ele: base viva e mais alcance): base viva, outras redes e formatos, ouvir o público (comentários).
+Slide de leitura em 4 cliques (25/11, depois de ele apontar que faltava a análise do vídeo): coleta e seleção; áudio e
+fala (onda e agulha); **leitura no Gemini** (as entradas "8 quadros", fala e legenda entram num bloco "Gemini 3.5
+Flash-Lite", uma linha varre os quadros e acende caixas verdes sobre o que foi lido — texto do gancho, exemplos do meio,
+"Já me segue aqui" — e a ficha sai do bloco e se encaixa sob colchetes gancho/meio/final, mais uma linha "vídeo
+inteiro"); conferência (barras nos mesmos blocos; duração e cortes "medidos no arquivo", força do gancho "sem segunda
+leitura"). Caixas posicionadas à mão em `index.html` (`.marca`, em % do quadro).
+Depois (25/11): o Gemini ganhou **slide próprio**, "O que o Gemini recebe e devolve" (`#s-gemini`, `gemini()` em
+`deck.js`), e o slide de leitura voltou a ter só coleta e áudio/fala. Cinco cliques com o pedido e a resposta reais do
+Reel de exemplo: entra (os quadros vêm da faixa do slide anterior para um mosaico; fala; legenda; fios até o bloco
+"Gemini 3.5 Flash-Lite") · a ficha pede (trechos reais de `agente/rubrica.py`: tipo_hook, formato_video, tipo_cta,
++ 21 campos) · sai (a anotação real de `anotacoes.jsonl` em JSON, linha por linha) · "O que ele leu em cada trecho"
+(os quadros voltam à faixa, a varredura acende as marcas e a ficha sobe por trecho). Depois o slide foi enxugado
+para 3 cliques (sem "a ficha pede", JSON com 5 campos) e a conferência com a segunda leitura saiu da apresentação
+(pedido de 25/11: "não precisa estar"); as caixas verdes nos quadros e a varredura também saíram.
+Fim do deck (25/11): saíram os slides dos 6 criativos (e o destaque da escova), do rigor e dos próximos passos; no
+lugar, um slide **Desafios e aprendizados** (`#s-desafios`: coletar os Reels, transcrever no computador, tornar a base
+útil para a Stone, cada um com o desafio em cinza e o aprendizado em verde-claro), com o celular de vidro vazio de volta
+à direita (pose `desafios`), que no Obrigado se divide nos dois quadrados dos QR codes. Ordem final: capa · 94% ·
+como medimos · como cada Reel foi lido · Gemini · achados · diagnóstico · plataforma · MCP · desafios · obrigado
+(21 cliques; a plataforma voltou a ter a tela do Diagnóstico). Slide do MCP com **print real** (`locais/telas/mcp-real.png`; a `mcp-previa.png` antiga era montagem):
+o Claude Code rodando o servidor `impulso-stone` (`--mcp-config` com `.venv/bin/python -m agente.servidor_mcp`),
+capturado num pty com o emulador `pyte` e renderizado em HTML com as cores do terminal (script no scratchpad da
+sessão, `mcpreal/captura.py`); terminal de 80 colunas para a letra ficar legível, sem a linha de aviso de login.
+Uma rodada respondeu "engajamento de 4,36%" (o certo é 436%) e foi descartada.
+Qualidade do vidro (25/11): em movimento ele roda numa resolução que se ajusta ao desempenho (0,5 a 0,9) com uma
+amostra por pixel; parado, congela (o balanço só anda durante transições) e é refinado na resolução cheia com 8
+amostras deslocadas (uniform `jit`, mistura por `blendColor`), depois a GPU para de desenhar. Antes rodava sempre em
+resolução reduzida e sem antisserrilhado, e as capas e bordas ficavam borradas e serrilhadas.
+
+**Roteiro (10 slides)**: 1 capa · 2 a mudança (94% das visualizações vêm de não seguidores; hipóteses da Stone que não
+separam o top) · 3 como medimos (7.554 Reels, 574 perfis, 673 mi de visualizações; 472 top × 472 controle; ficha de
+24 campos) · 4 três achados (mais de 90 s 2×, curiosidade 1,3×, 30–60 s 1,5× menos) · 5 diagnóstico (@impulsostone 5%
+× top 32% em mais de 90 s; 7% × 36% em curiosidade) · 6 plataforma (Perguntar, Criar, Avaliar, Panorama, Diagnóstico)
+· 7 MCP no Claude · 8 seis criativos do playbook · 9 rigor (2 diferença clara, 5 indícios, 67 sem diferença, 18 poucos
+dados) · 10 próximo passo. Textos exatos em `apresentacao/index.html`.
