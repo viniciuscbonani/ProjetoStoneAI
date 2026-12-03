@@ -6,7 +6,8 @@
     "dev": "esbuild src/deck.js --bundle --format=iife --loader:.svg=text --outfile=deck.bundle.js --watch",
     "teste": "esbuild src/teste.js --bundle --format=iife --minify --outfile=teste.bundle.js",
     "v1": "esbuild src/v1/deck.js --bundle --format=iife --minify --loader:.svg=text --outfile=v1.bundle.js",
-    "v2": "esbuild src/v2/deck.js --bundle --format=iife --minify --outfile=v2.bundle.js"
+    "v2": "esbuild src/v2/deck.js --bundle --format=iife --minify --outfile=v2.bundle.js",
+    "prototipo": "esbuild src/prototipo.js --bundle --format=iife --minify --outfile=prototipo.bundle.js"
   },
   "devDependencies": {
     "esbuild": "0.24.0",
